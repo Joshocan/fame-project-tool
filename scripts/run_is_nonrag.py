@@ -20,6 +20,7 @@ from fame.nonrag.cli_utils import (
 from fame.exceptions import MissingKeyError, UserMessageError, format_error
 from fame.loggers import get_logger, log_exception
 from fame.utils.dirs import build_paths
+from fame.utils.web_candidates import emit_web_candidate
 
 
 def _default_dataset_chunks_dir(dataset: str) -> Path:
@@ -85,6 +86,8 @@ def main() -> None:
     ap.add_argument("--inter-iteration-sleep-seconds", type=float, default=cfg_yaml.pipelines.is_nonrag.inter_iteration_sleep_seconds, help="Fixed sleep in seconds between iterations.")
     ap.add_argument("--gt-path", default="", help="Ground-truth XML used for top_fm ranking")
     ap.add_argument("--top-fm", type=int, default=load_config().outputs.top_fm, help="Top valid FMs to copy per metric (default from fame.yaml)")
+    ap.add_argument("--run-tag", default=os.getenv("FAME_RUN_ID", "is-nonrag"),
+                    help="Run identifier passed through to output filenames (default: FAME_RUN_ID env or 'is-nonrag').")
     args = ap.parse_args()
 
     interactive = args.interactive or not (args.root_feature and args.domain)
@@ -194,6 +197,7 @@ def main() -> None:
         retry_backoff_cap_seconds=args.retry_backoff_cap_seconds,
         inter_iteration_sleep_seconds=args.inter_iteration_sleep_seconds,
         dataset=args.dataset,
+        run_tag=args.run_tag,
     )
 
     model_name = getattr(llm_client, "model", None) or os.getenv("OLLAMA_LLM_MODEL", "ollama-default")
@@ -216,6 +220,7 @@ def main() -> None:
         if args.repeats > 1:
             print(f"--- Run {i+1}/{args.repeats} ---")
         out = run_is_nonrag(cfg, llm=llm_client)
+        emit_web_candidate(out, i + 1)
         results.append(out)
         print("SUCCESS: IS-NonRAG completed")
         print(out)

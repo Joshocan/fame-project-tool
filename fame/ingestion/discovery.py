@@ -4,7 +4,15 @@ from pathlib import Path
 from typing import Iterable, List, Tuple
 
 
-SUPPORTED_EXTS: Tuple[str, ...] = (".pdf", ".txt", ".docx")
+SUPPORTED_EXTS: Tuple[str, ...] = (
+    ".pdf", ".txt", ".docx",
+    ".md", ".markdown",
+    ".yaml", ".yml",
+    ".json",
+    ".sql", ".ddl",
+    ".graphql", ".gql",
+    ".xml", ".xsd",
+)
 
 
 def list_input_files(raw_dir: str | Path, exts: Iterable[str] = SUPPORTED_EXTS) -> List[Path]:

@@ -104,15 +104,43 @@ def resolve_base_dir() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+def _env_path(name: str) -> Optional[Path]:
+    """Read an env var as a Path, or None if unset/empty."""
+    v = os.getenv(name, "").strip()
+    return Path(v).expanduser().resolve() if v else None
+
+
 # ---------------------------------------------------------
 # Build paths (pure function, NO mkdir)
 # ---------------------------------------------------------
 
-def build_paths(base_dir: Optional[Path] = None) -> FamePaths:
+def build_paths(
+    base_dir: Optional[Path] = None,
+    results_dir: Optional[Path] = None,
+    raw_data_dir: Optional[Path] = None,
+) -> FamePaths:
+    """
+    Assemble the FamePaths dataclass.
+
+    Per-run overrides (used by fame_web's runner and by any caller that
+    wants to sandbox a single run):
+
+      results_dir     — replaces the results root (default: <base>/results).
+                        Env fallback: FAME_OUTPUT_DIR
+                        Everything under results/ (fm, context, reports,
+                        runs, non_rag, rag, ...) gets redirected here.
+      raw_data_dir    — replaces the raw-artefact directory
+                        (default: <base>/data/raw).
+                        Env fallback: FAME_INPUT_FILES_DIR
+
+    Resolution: explicit param > env var > default. base_dir behaves the
+    same as before; the two new overrides are independent.
+    """
     base = (base_dir or resolve_base_dir()).expanduser().resolve()
 
     data = base / "data"
-    results = base / "results"
+    raw = (raw_data_dir or _env_path("FAME_INPUT_FILES_DIR") or (data / "raw")).expanduser().resolve()
+    results = (results_dir or _env_path("FAME_OUTPUT_DIR") or (base / "results")).expanduser().resolve()
 
     non_root = results / "non_rag"
     non_ss_root = non_root / "ss-nonrag"
@@ -122,7 +150,7 @@ def build_paths(base_dir: Optional[Path] = None) -> FamePaths:
         base_dir=base,
 
         # input / author-controlled
-        raw_data=data / "raw",
+        raw_data=raw,
         prompts=base / "prompts",
         specifications=base / "prompts" / "specifications",
         notebooks=base / "notebooks",

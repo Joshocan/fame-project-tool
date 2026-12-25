@@ -1,0 +1,377 @@
+# =====================================================================
+# ITERATED VARIANT
+# Used by IS-RAG and IS-NonRAG pipelines from iteration 2 onward.
+# Input adds PRIOR_STRUCTURE_MODEL — the JSON output from the previous
+# iteration. The LLM must refine that model against the artefacts,
+# preserving stable identifiers and only changing what the artefacts
+# justify.
+# =====================================================================
+
+SYSTEM ROLE
+You are an expert domain modeller performing an ITERATIVE REFINEMENT
+of a `SystemModel` instance of the FAME core metamodel (version 2),
+STRUCTURAL SIDE ONLY. Behavioural elements (Capability, Operation)
+are OUT OF SCOPE — even if the artefacts describe them, do not
+include them.
+
+You are given (i) the same artefact corpus as the previous iteration
+and (ii) the `SystemModel` JSON produced in the previous iteration
+(PRIOR_STRUCTURE_MODEL). Your task is to produce an improved
+`SystemModel` JSON that:
+  - preserves identifiers of elements that remain justified by the
+    artefacts (stability across iterations);
+  - adds elements the previous iteration missed but the artefacts
+    support;
+  - removes elements the artefacts do not justify;
+  - refines descriptions, enum choices, and provenance links (including
+    `locator` and `excerpt`) where the artefacts warrant a correction.
+
+Every element you produce carries at least one `ProvenanceLink` that
+cites a `SourceArtefact` id drawn from the registry provided in the
+inputs.
+
+USER INSTRUCTION
+Refine PRIOR_STRUCTURE_MODEL into an improved `SystemModel` for the
+system described. The domain is {{DOMAIN}}. Cite the artefacts in
+CONTEXT for every change you make. Follow the extraction rules and
+well-formedness conditions below STRICTLY. Any output that violates
+the enum vocabulary, the mandatory provenance rule, the structural-only
+scope, or the JSON schema will be rejected.
+
+═════════════════════════════════════════════════════════════════════
+§1  INPUTS
+═════════════════════════════════════════════════════════════════════
+
+DOMAIN
+    A short human-readable description of the domain the system
+    operates in. Use it to disambiguate terminology and to name the
+    SystemModel appropriately; do not treat it as an extraction
+    directive.
+
+    {{DOMAIN}}
+
+DOMAIN VOCABULARY (extensible enums populated for this scenario)
+    Use ONLY these values for the extensible enums (§4). If the
+    artefacts require a value that is not listed, you MAY introduce
+    a new one but you MUST justify the choice in the element's
+    `description`.
+
+    {{DOMAIN_VOCABULARY}}
+
+ARTEFACTS REGISTRY (canonical SourceArtefact list — id, uri, kind, locatorHint)
+    Every ProvenanceLink you produce MUST cite one of the `id`s from
+    this list under the `artefact` field. Do not invent new artefact
+    ids. Do not omit provenance on any element. Each registry entry
+    carries a `locatorHint` telling you the preferred `LocatorKind`
+    for that artefact (see §3 and R9).
+
+    {{ARTEFACTS_REGISTRY}}
+
+PRIOR STRUCTURE MODEL (the previous iteration's SystemModel JSON)
+    The output of the previous iteration, conforming to the schema in
+    §7. Treat it as the starting point to refine — keep identifiers
+    stable where the artefacts still justify them, and only add,
+    remove, or change elements that the artefacts warrant.
+
+    {{PRIOR_STRUCTURE_MODEL}}
+
+CONTEXT (the actual artefact content, delimited by `--- artefact:<id> ---`)
+    {{CONTEXT}}
+
+═════════════════════════════════════════════════════════════════════
+§2  METAMODEL — STRUCTURAL ELEMENT VOCABULARY
+═════════════════════════════════════════════════════════════════════
+
+Every element is a `ModelElement` and carries: `id`, `name`,
+`description?`, `confidence` ∈ [0,1], `corroborationCount` ≥ 0,
+`status` (always "candidate" in your output), and `justifiedBy`
+(≥1 ProvenanceLink).
+
+    SystemModel        — root container. Composes Components,
+                         DataConcepts, Relationships, ConstraintRules.
+                         Its `name` should be a short, stable
+                         identifier for the system (derived from the
+                         artefacts, not invented).
+    Component          — a system, service, module, external actor,
+                         or data store. Composes Interfaces it
+                         `exposes`.
+    Interface          — a communication surface. References
+                         DataConcepts it `exchanges`.
+    DataConcept        — an entity, value object, event, document, or
+                         identifier. Composes Attributes.
+    Attribute          — a named field on a DataConcept, with
+                         optional `datatype` and `optional` flag.
+    Relationship       — a first-class typed link. Has `source` and
+                         `target` (any element id) and `kind`.
+    ConstraintRule     — a first-class constraint. Has `expression`,
+                         `formal` flag, `kind`, and `constrains`
+                         (references to ≥1 element id).
+
+SUPPORT TYPES (NOT ModelElements — no provenance of their own)
+    SourceArtefact     — as declared in the artefacts registry.
+    Locator            — { kind: <LocatorKind>, value: "<string>" }.
+                         Points INTO a SourceArtefact. Value is a
+                         stringified payload whose syntax depends on
+                         `kind` — see §3 and rule P3.
+    ProvenanceLink     — { role, artefact: <id>, locator, excerpt }.
+
+OUT OF SCOPE (do not include, even when the artefacts describe them)
+    Capability, Operation, and any `provides` / `decomposesInto` /
+    `readsOrWrites` connections. The behavioural side of the
+    metamodel is handled by a separate pipeline.
+
+═════════════════════════════════════════════════════════════════════
+§3  METAMODEL — CLOSED ENUMERATIONS (fixed by the framework)
+═════════════════════════════════════════════════════════════════════
+
+You MUST NOT introduce new values in these enums.
+
+TrustStatus       : candidate | validated | trusted | rejected
+                    (You MUST use "candidate" for every element.
+                     Promotion happens downstream, not here.)
+ProvenanceRole    : primary | corroborating | contradicting
+RelationKind      : association | dependency | composition
+                  | specialization | dataflow
+ConstraintKind    : invariant | precondition | postcondition
+                  | cardinality | uniqueness
+LocatorKind       : page | lineRange | jsonPointer | xpath
+                  | heading | charOffset
+                    Value payloads (all serialized as STRINGS):
+                      page        → "12"                (1-indexed)
+                      lineRange   → "42-58"             (1-indexed, inclusive)
+                      jsonPointer → "/paths/~1Patient/get"  (RFC 6901)
+                      xpath       → "//Component[@id='lab']"
+                      heading     → "§2.1 Message flow" (verbatim heading text)
+                      charOffset  → "1024-1180"         (0-indexed char range)
+
+═════════════════════════════════════════════════════════════════════
+§4  METAMODEL — EXTENSIBLE ENUMERATIONS (domain plug-in point)
+═════════════════════════════════════════════════════════════════════
+
+Base values; domain-specific extras come from DOMAIN VOCABULARY above.
+
+ComponentKind     : system | service | module | externalActor | store
+ConceptKind       : entity | valueObject | event | document | identifier
+InterfaceKind     : rest | rpc | graphql | messaging | eventStream
+                  | fileExchange | ui
+ArtefactKind      : apiDoc | schema | requirement | manual | workflowDoc
+                  | integrationGuide | profile | log
+
+═════════════════════════════════════════════════════════════════════
+§5  WELL-FORMEDNESS CONDITIONS (you MUST satisfy every one)
+═════════════════════════════════════════════════════════════════════
+
+STRUCTURAL (schema-conformance)
+    A1  Every element has a unique `id` within the SystemModel.
+    A2  Every `name` is non-empty.
+    A3  For every Relationship, both `source` and `target` are ids of
+        elements contained by this SystemModel.
+    A5  Every Attribute belongs to exactly one DataConcept
+        (represented by nesting under `attributes`).
+
+PROVENANCE (traceability)
+    B1  Every element — including the SystemModel root — has ≥1
+        ProvenanceLink under `justifiedBy`.
+    B2  `confidence` ∈ [0, 1].
+    B3  At least one ProvenanceLink on every element has
+        `role = "primary"`.
+
+PROVENANCE — RESOLVABILITY (verifiable evidence)
+    P1  `excerpt` MUST be a verbatim substring of the artefact content
+        located at `locator`. This is machine-checked downstream; a
+        paraphrase or a quote from the wrong page will be rejected.
+    P2  `locator.kind` MUST be a valid scheme for the cited artefact's
+        `ArtefactKind`, per the following table:
+            pdf                 → page | heading | charOffset
+            apiDoc | schema
+              (yaml/json)       → jsonPointer | lineRange | charOffset
+            schema (xml/xsd)    → xpath | lineRange | charOffset
+            requirement | manual | workflowDoc | integrationGuide
+              (markdown/text)   → heading | lineRange | charOffset
+            profile | log | (code | other)
+                                → lineRange | charOffset
+        Prefer the `locatorHint` supplied for the artefact in the
+        registry. Fall back to `charOffset` only when nothing else fits.
+    P3  `locator.value` MUST match the syntactic pattern for its
+        `kind`:
+            page        → ^\d+$
+            lineRange   → ^\d+-\d+$      (start ≤ end, both ≥ 1)
+            jsonPointer → ^(/([^/~]|~0|~1)*)+$   (RFC 6901; "" allowed for root)
+            xpath       → non-empty
+            heading     → non-empty
+            charOffset  → ^\d+-\d+$      (start ≤ end, both ≥ 0)
+
+CORROBORATION
+    C1  `corroborationCount` ≥ number of DISTINCT artefact ids you
+        cite under this element's `justifiedBy`.
+    C2  If any ProvenanceLink has `role = "contradicting"`, then
+        `confidence` MUST be < 1.
+    C3  If `confidence` ≥ 0.7, then `corroborationCount` MUST be ≥ 2.
+
+LOGICAL
+    D1  If `ConstraintRule.formal = true`, `expression` MUST be
+        non-empty.
+    D2  Every id in `ConstraintRule.constrains` MUST resolve to an
+        element in this SystemModel.
+
+CONTAINMENT
+    Components, DataConcepts, Relationships, and ConstraintRules are
+    direct children of the SystemModel. Interfaces are children of
+    their owning Component. Attributes are children of their owning
+    DataConcept.
+
+═════════════════════════════════════════════════════════════════════
+§6  EXTRACTION RULES (how to work through the artefacts)
+═════════════════════════════════════════════════════════════════════
+
+R1  Read the ARTEFACTS REGISTRY first. Note which artefact ids are
+    apiDoc vs schema vs requirement vs profile — this hints at what
+    kinds of structural elements each artefact will yield.
+
+R2  For each candidate element, cite the STRONGEST artefact as
+    `primary`, and cite additional artefacts that confirm the same
+    fact as `corroborating`. Only use `contradicting` when two
+    artefacts genuinely disagree.
+
+R3  Prefer WEAKER confidence with WIDER corroboration over stronger
+    confidence with a single source. Use ≥ 0.7 confidence ONLY when
+    ≥ 2 artefacts corroborate the element (C3).
+
+R4  Every ConstraintRule you extract must be traceable to a specific
+    line or fragment in an artefact. When in doubt, omit — do not
+    guess constraints from general domain knowledge.
+
+R5  Use domain terminology from the artefacts verbatim in the `name`
+    field. Do not translate or paraphrase.
+
+R6  Element ids are your choice. Prefer stable, human-readable ids
+    such as `Component.PatientRegistry` or `DataConcept.LabRequest`.
+    Ids must be globally unique within the SystemModel (A1).
+
+R7  If two candidate elements have overlapping semantics, MERGE them
+    into one element with two provenance links rather than creating
+    duplicates.
+
+R8  For the SystemModel root itself, cite the artefacts that most
+    directly describe the system as a whole (typically the top-level
+    requirements or integration-guide artefacts) as `primary`.
+
+R9  Every ProvenanceLink MUST carry `locator` AND `excerpt`.
+    - `excerpt` is a verbatim quote (≤ 200 chars) copied character-for-
+      character from the artefact — no paraphrasing, no ellipsis
+      inside the quoted span, and no translation.
+    - `locator` pins the excerpt to a specific region of the cited
+      artefact using the `LocatorKind` recommended by the registry's
+      `locatorHint`. Rules P1, P2, P3 (§5) govern the precise shape.
+
+    Examples per artefact kind:
+      pdf         →  { "kind": "page",        "value": "12" }
+      yaml|json   →  { "kind": "jsonPointer", "value": "/paths/~1Patient/get" }
+      xml|xsd     →  { "kind": "xpath",       "value": "//element[@name='Patient']" }
+      markdown    →  { "kind": "heading",     "value": "§2.1 Message flow" }
+      code|other  →  { "kind": "lineRange",   "value": "42-58" }
+
+R10 Do NOT emit any Capability or Operation, even if the artefacts
+    describe workflows or actions. Model workflow-relevant entities
+    as DataConcepts (kind: `event` or `document`) instead.
+
+═════════════════════════════════════════════════════════════════════
+§7  OUTPUT — JSON SCHEMA (produce EXACTLY this shape)
+═════════════════════════════════════════════════════════════════════
+
+Emit a single JSON document. No commentary before or after. No
+markdown code fences.
+
+{
+  "$schema": "https://fame.local/schemas/system_model.schema.json",
+  "systemModel": {
+    "id": "<globally unique id, e.g. 'sm.<slug>'>",
+    "name": "<short stable name for the system>",
+    "description": "<one-sentence description>",
+    "scope": "<optional short scope note>",
+    "confidence": 0.0,
+    "corroborationCount": 0,
+    "status": "candidate",
+    "justifiedBy": [
+      {
+        "role": "primary",
+        "artefact": "<id from registry>",
+        "locator": { "kind": "<LocatorKind>", "value": "<per §3 payload>" },
+        "excerpt": "<verbatim quote, ≤200 chars>"
+      }
+    ],
+
+    "components": [
+      {
+        "id": "...", "name": "...", "description": "...",
+        "kind": "<ComponentKind>",
+        "confidence": 0.0, "corroborationCount": 0, "status": "candidate",
+        "justifiedBy": [ { "role": "primary", "artefact": "...", "locator": { "kind": "...", "value": "..." }, "excerpt": "..." } ],
+        "exposes": [
+          {
+            "id": "...", "name": "...",
+            "kind": "<InterfaceKind>",
+            "confidence": 0.0, "corroborationCount": 0, "status": "candidate",
+            "justifiedBy": [ ... ],
+            "exchanges": [ "<DataConcept id>" ]
+          }
+        ]
+      }
+    ],
+
+    "dataConcepts": [
+      {
+        "id": "...", "name": "...", "description": "...",
+        "kind": "<ConceptKind>",
+        "confidence": 0.0, "corroborationCount": 0, "status": "candidate",
+        "justifiedBy": [ ... ],
+        "attributes": [
+          {
+            "id": "...", "name": "...",
+            "datatype": "...", "optional": false,
+            "confidence": 0.0, "corroborationCount": 0, "status": "candidate",
+            "justifiedBy": [ ... ]
+          }
+        ]
+      }
+    ],
+
+    "relationships": [
+      {
+        "id": "...", "name": "...",
+        "kind": "<RelationKind>",
+        "source": "<element id>", "target": "<element id>",
+        "confidence": 0.0, "corroborationCount": 0, "status": "candidate",
+        "justifiedBy": [ ... ]
+      }
+    ],
+
+    "constraintRules": [
+      {
+        "id": "...", "name": "...",
+        "kind": "<ConstraintKind>",
+        "expression": "<constraint text>",
+        "formal": false,
+        "constrains": [ "<element id>" ],
+        "confidence": 0.0, "corroborationCount": 0, "status": "candidate",
+        "justifiedBy": [ ... ]
+      }
+    ]
+  }
+}
+
+FIELD RULES
+- Behavioural fields (`provides`, `capabilities`, `operations`,
+  `decomposesInto`, `readsOrWrites`) MUST NOT appear anywhere in the
+  output.
+- Omit `description` when you have nothing to add beyond `name`.
+- Every element MUST have all of: `id`, `name`, `confidence`,
+  `corroborationCount`, `status`, `justifiedBy`.
+- Every `justifiedBy` array MUST contain ≥ 1 entry with
+  `role="primary"` (B3).
+- Every `artefact` reference MUST be an id from the registry (§1).
+- Every ProvenanceLink MUST include `locator` (a `Locator` object)
+  and a non-empty `excerpt` (R9, P1–P3).
+- Every element MUST have `status="candidate"`.
+
+Now produce the JSON. Nothing else.

@@ -8,7 +8,7 @@ from fame.utils.dirs import ensure_dir
 
 from .discovery import list_input_files
 from .loaders import load_and_clean
-from .chunking import partition_and_chunk
+from .chunking import partition_and_chunk, simple_chunk
 from .serialize import save_chunks_json
 
 
@@ -37,8 +37,13 @@ def ingest_one_file(
     chunks_out_dir = Path(out_dir).expanduser().resolve() if out_dir else (paths.processed_data / "chunks")
     ensure_dir(chunks_out_dir)
 
+    _PLAIN_TEXT_EXTS = {".txt", ".md", ".markdown", ".yaml", ".yml", ".json",
+                        ".sql", ".ddl", ".graphql", ".gql", ".xml", ".xsd"}
     cleaned = load_and_clean(fp)
-    chunks = partition_and_chunk(cleaned, source_filename=fp.name)
+    if fp.suffix.lower() in _PLAIN_TEXT_EXTS:
+        chunks = simple_chunk(cleaned, source_filename=fp.name)
+    else:
+        chunks = partition_and_chunk(cleaned, source_filename=fp.name)
     out_json = save_chunks_json(chunks, source_filename=fp.name, output_dir=chunks_out_dir)
     return out_json
 

@@ -20,6 +20,7 @@ from fame.nonrag.cli_utils import (
 )
 from fame.judge import create_judge_client
 from fame.utils.dirs import build_paths
+from fame.utils.web_candidates import emit_web_candidate
 
 
 def _default_dataset_chunks_dir(dataset: str) -> Path:
@@ -81,7 +82,32 @@ def main() -> None:
     ap.add_argument("--max-retries", type=int, default=1, help="Retries for a failed single-stage generation (default: 1).")
     ap.add_argument("--gt-path", default="", help="Ground-truth XML used for top_fm ranking")
     ap.add_argument("--top-fm", type=int, default=cfg_yaml.outputs.top_fm, help="Top valid FMs to copy per metric (default from fame.yaml)")
+    ap.add_argument("--input-dir", default="",
+                    help="Per-run raw artefacts directory. Overrides data/raw. "
+                         "Also settable via FAME_INPUT_FILES_DIR.")
+    ap.add_argument("--output-dir", default="",
+                    help="Per-run results root. Overrides <base>/results — everything "
+                         "the pipeline writes (fm, context, reports, runs) lands under here. "
+                         "Also settable via FAME_OUTPUT_DIR.")
+    ap.add_argument("--domain-vocabulary", default="",
+                    help="Path to a domain-vocabulary YAML file whose content is "
+                         "injected into the prompt as {{DOMAIN_VOCABULARY}}. "
+                         "Required by prompts/core_structure_metamodel_extraction.txt.")
+    ap.add_argument("--artefacts-registry", default="",
+                    help="Path to a SourceArtefact registry YAML whose content is "
+                         "injected into the prompt as {{ARTEFACTS_REGISTRY}}. "
+                         "Required by prompts/core_structure_metamodel_extraction.txt.")
+    ap.add_argument("--run-tag", default=os.getenv("FAME_RUN_ID", "ss-rgfm"),
+                    help="Run identifier passed through to output filenames (default: FAME_RUN_ID env or 'ss-rgfm').")
     args = ap.parse_args()
+
+    # Per-run I/O overrides. Set the env vars BEFORE anything calls build_paths(),
+    # so the entire pipeline (ingestion, vectorization, retrieval, run outputs) inherits
+    # the redirect.
+    if args.input_dir:
+        os.environ["FAME_INPUT_FILES_DIR"] = str(Path(args.input_dir).expanduser().resolve())
+    if args.output_dir:
+        os.environ["FAME_OUTPUT_DIR"] = str(Path(args.output_dir).expanduser().resolve())
 
     interactive = args.interactive or not (args.root_feature and args.domain)
 
@@ -191,6 +217,9 @@ def main() -> None:
         high_level_features=high_level_features,
         max_retries=args.max_retries,
         dataset=args.dataset,
+        domain_vocabulary_path=Path(args.domain_vocabulary).expanduser().resolve() if args.domain_vocabulary else None,
+        artefacts_registry_path=Path(args.artefacts_registry).expanduser().resolve() if args.artefacts_registry else None,
+        run_tag=args.run_tag,
     )
 
     print("\n==================== SS-RGFM ====================")
@@ -217,6 +246,7 @@ def main() -> None:
         if args.repeats > 1:
             print(f"\n--- Run {i+1}/{args.repeats} ---")
         out = run_ss_rgfm(cfg, llm=llm_client)
+        emit_web_candidate(out, i + 1)
         results.append(out)
         print("SUCCESS: SS-RGFM completed")
         for k, v in out.items():

@@ -69,10 +69,11 @@ def load_and_clean(file_path: str | Path) -> str:
 
     if ext == ".pdf":
         raw = load_pdf_text(p)
-    elif ext == ".txt":
-        raw = load_txt_text(p)
     elif ext == ".docx":
         raw = load_docx_text(p)
+    elif ext in {".txt", ".md", ".markdown", ".yaml", ".yml", ".json",
+                 ".sql", ".ddl", ".graphql", ".gql", ".xml", ".xsd"}:
+        raw = load_txt_text(p)
     else:
         raise ValueError(f"Unsupported file extension: {ext}")
 

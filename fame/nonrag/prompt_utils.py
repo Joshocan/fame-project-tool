@@ -31,6 +31,18 @@ def build_ss_nonrag_prompt(
     metamodel_text = metamodel_path.read_text(encoding="utf-8") if metamodel_path.exists() else ""
     high_level_xml = serialize_high_level_features(cfg.high_level_features)
 
+    # Core-metamodel prompt placeholders. Empty strings when unset so the
+    # renderer's strict-check doesn't fail on prompts that DO declare
+    # these placeholders but the caller supplied no file.
+    dv_path = getattr(cfg, "domain_vocabulary_path", None)
+    ar_path = getattr(cfg, "artefacts_registry_path", None)
+    domain_vocabulary_text = (
+        Path(dv_path).read_text(encoding="utf-8") if dv_path and Path(dv_path).exists() else ""
+    )
+    artefacts_registry_text = (
+        Path(ar_path).read_text(encoding="utf-8") if ar_path and Path(ar_path).exists() else ""
+    )
+
     return render_ss_nonrag_prompt(
         root_feature=cfg.root_feature,
         domain=cfg.domain,
@@ -42,6 +54,8 @@ def build_ss_nonrag_prompt(
             "FEATURE_METAMODEL": metamodel_text,
             "HIGH_LEVEL_FEATURES": high_level_xml,
             "MAX_DEPTH": str(cfg.max_depth) if cfg.max_depth is not None else "",
+            "DOMAIN_VOCABULARY": domain_vocabulary_text,
+            "ARTEFACTS_REGISTRY": artefacts_registry_text,
             "inputfile": "",
             "mmdir": "",
             **(extra_placeholders or {}),

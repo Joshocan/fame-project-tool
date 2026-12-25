@@ -42,6 +42,14 @@ class SSNonRagConfig:
     max_depth: Optional[int] = None
     max_retries: int = 1
 
+    # core-metamodel prompt placeholders (used by prompts/core_structure_metamodel_extraction.txt).
+    # Both are file paths. Contents are read at prompt-build time and
+    # injected as {{DOMAIN_VOCABULARY}} / {{ARTEFACTS_REGISTRY}}. Both
+    # resolve to empty string when unset — safe for FM-style prompts
+    # that don't declare these placeholders.
+    domain_vocabulary_path: Optional[Path] = None
+    artefacts_registry_path: Optional[Path] = None
+
     # output naming
     run_tag: str = "ss-nonrag"
     dataset: str = ""

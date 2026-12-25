@@ -50,6 +50,10 @@ class SSRGFMConfig:
     temperature: float = 0.2
     max_retries: int = 1
 
+    # core-metamodel prompt placeholders (see fame.nonrag.ss_pipeline for docs).
+    domain_vocabulary_path: Optional[Path] = None
+    artefacts_registry_path: Optional[Path] = None
+
     # output naming
     run_tag: str = "ss-rgfm"
     dataset: str = ""
@@ -181,6 +185,18 @@ def run_ss_rgfm(
     metamodel_text = metamodel_path.read_text(encoding="utf-8") if metamodel_path.exists() else ""
     high_level_xml = serialize_high_level_features(cfg.high_level_features)
 
+    # Core-metamodel prompt placeholders. Empty string when unset — safe for
+    # FM-style prompts that don't declare {{DOMAIN_VOCABULARY}} /
+    # {{ARTEFACTS_REGISTRY}}, and satisfies the strict renderer when they do.
+    dv_path = cfg.domain_vocabulary_path
+    ar_path = cfg.artefacts_registry_path
+    domain_vocabulary_text = (
+        Path(dv_path).read_text(encoding="utf-8") if dv_path and Path(dv_path).exists() else ""
+    )
+    artefacts_registry_text = (
+        Path(ar_path).read_text(encoding="utf-8") if ar_path and Path(ar_path).exists() else ""
+    )
+
     prompt = render_prompt_template(
         tmpl,
         values={
@@ -190,6 +206,8 @@ def run_ss_rgfm(
             "XSD_METAMODEL": xsd_text,
             "FEATURE_METAMODEL": metamodel_text,
             "HIGH_LEVEL_FEATURES": high_level_xml,
+            "DOMAIN_VOCABULARY": domain_vocabulary_text,
+            "ARTEFACTS_REGISTRY": artefacts_registry_text,
         },
         strict=True,
     )

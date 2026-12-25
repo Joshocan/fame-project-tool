@@ -23,6 +23,7 @@ from fame.nonrag.cli_utils import (
     prompt_choice,
 )
 from fame.utils.dirs import build_paths
+from fame.utils.web_candidates import emit_web_candidate
 
 
 def _default_dataset_chunks_dir(dataset: str) -> Path:
@@ -72,7 +73,29 @@ def main() -> None:
     ap.add_argument("--max-retries", type=int, default=1, help="Retries for a failed single-stage generation (default: 1).")
     ap.add_argument("--gt-path", default="", help="Ground-truth XML used for top_fm ranking")
     ap.add_argument("--top-fm", type=int, default=load_config().outputs.top_fm, help="Top valid FMs to copy per metric (default from fame.yaml)")
+    ap.add_argument("--input-dir", default="",
+                    help="Per-run raw artefacts directory. Overrides data/raw. "
+                         "Also settable via FAME_INPUT_FILES_DIR.")
+    ap.add_argument("--output-dir", default="",
+                    help="Per-run results root. Overrides <base>/results. "
+                         "Also settable via FAME_OUTPUT_DIR.")
+    ap.add_argument("--domain-vocabulary", default="",
+                    help="Path to a domain-vocabulary YAML file whose content is "
+                         "injected into the prompt as {{DOMAIN_VOCABULARY}}. "
+                         "Required by prompts/core_structure_metamodel_extraction.txt.")
+    ap.add_argument("--artefacts-registry", default="",
+                    help="Path to a SourceArtefact registry YAML whose content is "
+                         "injected into the prompt as {{ARTEFACTS_REGISTRY}}. "
+                         "Required by prompts/core_structure_metamodel_extraction.txt.")
     args = ap.parse_args()
+
+    # Per-run I/O overrides. Set env vars BEFORE any build_paths() call so
+    # the whole pipeline (ingest, chunks, prompts, reports, model output)
+    # inherits the redirect.
+    if args.input_dir:
+        os.environ["FAME_INPUT_FILES_DIR"] = str(Path(args.input_dir).expanduser().resolve())
+    if args.output_dir:
+        os.environ["FAME_OUTPUT_DIR"] = str(Path(args.output_dir).expanduser().resolve())
 
     if args.preflight:
         paths = build_paths()
@@ -214,6 +237,8 @@ def main() -> None:
         high_level_features=high_level_features,
         max_retries=args.max_retries,
         dataset=args.dataset,
+        domain_vocabulary_path=Path(args.domain_vocabulary).expanduser().resolve() if args.domain_vocabulary else None,
+        artefacts_registry_path=Path(args.artefacts_registry).expanduser().resolve() if args.artefacts_registry else None,
     )
 
     if args.verbose:
@@ -224,6 +249,7 @@ def main() -> None:
         if args.repeats > 1:
             print(f"\n--- Run {i+1}/{args.repeats} ---")
         out = run_ss_nonrag(cfg, llm_client=llm_client)
+        emit_web_candidate(out, i + 1)
         results.append(out)
         print("\nSUCCESS: SS-NonRAG completed")
         print(out)

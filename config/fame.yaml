@@ -138,6 +138,15 @@ pipelines:
     retry_backoff_cap_seconds: 60.0
     inter_iteration_sleep_seconds: 1.0
 
+  # ---------- Core-metamodel track (used by fame_web) ----------
+  # Documentation-only block. fame_web passes these paths explicitly
+  # to the IS scripts via --initial-prompt-path / --iter-prompt-path.
+  # The feature-model track above (is_rgfm / is_nonrag) is unaffected
+  # and continues to be used for standalone CLI runs of the FM project.
+  is_core_structure:
+    initial_prompt_path: "prompts/core_structure_metamodel_extraction.txt"
+    iter_prompt_path:    "prompts/core_structure_metamodel_extraction_iterated.txt"
+
 outputs:
   # All under results/ by default; dirs.py defines exact structure.
   save_prompts: true

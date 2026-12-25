@@ -102,12 +102,19 @@ def render_prompt_template(template: str, *, values: Dict[str, str], strict: boo
         key = m.group(1)
         return repl.get(key, m.group(0))
 
+    # Capture which placeholders exist in the original template BEFORE substitution,
+    # so the strict check only flags keys that were declared in the template but
+    # not supplied — not patterns inside substituted values (e.g. {id} in OpenAPI paths).
+    template_double = set(re.findall(r"\{\{([A-Z0-9_]+)\}\}", template))
+    template_single = set(re.findall(r"\{([a-zA-Z0-9_]+)\}", template))
+
     out = re.sub(r"\{\{([A-Z0-9_]+)\}\}", replace_double, template)
     out = re.sub(r"\{([a-zA-Z0-9_]+)\}", replace_single, out)
 
     if strict:
-        missing = set(re.findall(r"\{\{([A-Z0-9_]+)\}\}", out))
-        missing.update(re.findall(r"\{([a-zA-Z0-9_]+)\}", out))
+        remaining_double = set(re.findall(r"\{\{([A-Z0-9_]+)\}\}", out))
+        remaining_single = set(re.findall(r"\{([a-zA-Z0-9_]+)\}", out))
+        missing = (template_double & remaining_double) | (template_single & remaining_single)
         if missing:
             raise ValueError(f"Unreplaced prompt placeholders: {', '.join(sorted(missing))}")
 
