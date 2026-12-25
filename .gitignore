@@ -20,6 +20,8 @@ dist/
 
 ### Environment & OS ###
 .env
+**/.env.local
+**/.env.*.local
 .DS_Store
 Thumbs.db
 
@@ -27,15 +29,12 @@ Thumbs.db
 logs/
 temp/
 tmp/
-# results/
+/results/
+/experiments/
+/docs/internal/
 data/processed/
 data/chroma_db*
 data/ollama/
-results/**/images/
-results/**/reports/
-results/non_rag/
-results/rag/
-results/modified_prompts/
 scripts/internal_scripts/
 *.log
 *.pid
@@ -63,6 +62,9 @@ fame_web/next-env.d.ts
 *.pem
 *secrets*
 api_keys/
+
+### Installed dependencies ###
+**/node_modules/
 
 scripts/run_is_nonrag_heqed.py
 clear/
