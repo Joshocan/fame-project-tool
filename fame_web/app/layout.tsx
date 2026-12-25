@@ -1,25 +1,22 @@
 import type { Metadata } from "next";
 import { AppShell } from "@/components/AppShell";
-import { appConfig } from "@/lib/config";
-import { listContainers } from "@/lib/storage";
+import { listSystems } from "@/lib/storage";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "FAME Web",
-  description: "Lightweight web demo for artefact-driven model construction experiments."
+  description: "FAME — Framework for Artefact-Driven Modeling Environment: evidence-grounded system model construction and trust workflow."
 };
 
 export default async function RootLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
-  const containers = await listContainers();
+  const systems = await listSystems();
 
   return (
     <html lang="en">
       <body>
-        <AppShell config={appConfig} containers={containers}>
-          {children}
-        </AppShell>
+        <AppShell systems={systems}>{children}</AppShell>
       </body>
     </html>
   );

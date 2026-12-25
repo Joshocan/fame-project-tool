@@ -1,7 +1,11 @@
+import Link from "next/link";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import type { Route } from "next";
 import { notFound } from "next/navigation";
 import { RunTabs } from "@/components/RunTabs";
-import { buildCliPlan } from "@/lib/cli";
-import { getBundle, getRun } from "@/lib/storage";
+import { RunExecutor } from "@/components/RunExecutor";
+import { getBundle, getRun, getSystem } from "@/lib/storage";
 
 export default async function RunDetailPage({
   params
@@ -10,12 +14,27 @@ export default async function RunDetailPage({
 }) {
   const { id } = await params;
   const run = await getRun(id);
-  if (!run) {
-    notFound();
-  }
+  if (!run) notFound();
 
   const bundle = await getBundle(run.bundleId);
-  const cliPlan = bundle ? buildCliPlan(bundle, run.pipelineId) : undefined;
+  const system = bundle?.sourceType === "system" && bundle.sourceId
+    ? await getSystem(bundle.sourceId)
+    : undefined;
+
+  const done = run.status === "completed" || run.status === "failed";
+  let promptSnapshot: { initial: string; iterative?: string; source: "snapshot" } | undefined;
+  let registrySnapshot: string | undefined;
+  if (run.workspaceDir) {
+    try {
+      const initial = await readFile(path.join(run.workspaceDir, "prompt.txt"), "utf8");
+      let iterative: string | undefined;
+      try { iterative = await readFile(path.join(run.workspaceDir, "prompt.iter.txt"), "utf8"); } catch { /* single-stage run */ }
+      promptSnapshot = { initial, iterative, source: "snapshot" };
+    } catch {
+      // The prompt has not yet been snapshotted, or this is a legacy run.
+    }
+    try { registrySnapshot = await readFile(path.join(run.workspaceDir, "artefacts_registry.yaml"), "utf8"); } catch { /* not yet snapshotted, or legacy run */ }
+  }
 
   return (
     <div className="stack">
@@ -23,27 +42,36 @@ export default async function RunDetailPage({
         <p className="eyebrow">Run</p>
         <h2>{run.id}</h2>
         <p className="muted">
-          Bundle: {bundle?.repoKey ?? run.bundleId} · Status: {run.status}
+          Source: {bundle?.repoKey ?? run.bundleId} · Status: {run.status}
         </p>
-        <p className="muted">
-          This page is wired for the lightweight demo. Replace the mock execution with the
-          existing CLI orchestration next.
-        </p>
-        {cliPlan ? (
+        {run.cliCommand ? (
           <div className="panel">
-            <h3>CLI handoff placeholder</h3>
-            <p className="muted">Working directory: {cliPlan.workingDirectory}</p>
-            <p className="muted">Execution command: {cliPlan.executionCommand}</p>
-            <ul className="list">
-              {cliPlan.preprocessingSteps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ul>
+            <h3>Pipeline invocation</h3>
+            <pre className="codeBlock" style={{ overflowX: "auto" }}>
+              <code>{run.cliCommand}</code>
+            </pre>
+            {run.workspaceDir ? (
+              <p className="muted" style={{ fontSize: "0.78rem" }}>
+                Workspace: {run.workspaceDir}
+              </p>
+            ) : null}
           </div>
-        ) : null}
+        ) : <p className="muted">No pipeline invocation recorded yet.</p>}
       </section>
 
-      <RunTabs run={run} />
+      <RunExecutor initialRun={run} />
+      <RunTabs run={run} promptSnapshot={promptSnapshot} registrySnapshot={registrySnapshot} />
+
+      <div className="panel row spaceBetween" style={{ alignItems: "center" }}>
+        <Link href={`/runs/new?bundleId=${run.bundleId}` as Route} className="button secondary">
+          Configure pipeline
+        </Link>
+        {done && system ? (
+          <Link href={`/systems/${system.id}?tab=candidates` as Route} className="button primary">
+            View candidates in {system.name} →
+          </Link>
+        ) : <span />}
+      </div>
     </div>
   );
 }

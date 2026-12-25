@@ -9,7 +9,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
+    "@types/js-yaml": "^4.0.9",
+    "@xyflow/react": "^12.11.3",
+    "ajv": "^8.20.0",
+    "js-yaml": "^4.1.0",
+    "monaco-editor": "^0.56.0",
     "next": "latest",
+    "pdf-parse": "^2.4.5",
     "react": "latest",
     "react-dom": "latest"
   },

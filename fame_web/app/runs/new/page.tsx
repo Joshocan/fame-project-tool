@@ -1,10 +1,14 @@
 import Link from "next/link";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { PipelineForm } from "@/components/PipelineForm";
 import { pipelinePresets } from "@/lib/pipelines";
-import { getBundle, getContainer } from "@/lib/storage";
+import { defaultPromptsForPipeline } from "@/lib/python-runner";
+import { getBundle, getSystem } from "@/lib/storage";
+import { buildRegistryYaml } from "@/lib/registry-builder";
 
 export default async function NewRunPage({
-  searchParams
+  searchParams,
 }: {
   searchParams?: Promise<{ bundleId?: string }>;
 }) {
@@ -14,49 +18,59 @@ export default async function NewRunPage({
   if (!bundle) {
     return (
       <div className="panel stack">
-        <h2>No artefact bundle selected</h2>
+        <h2>No system selected</h2>
         <p className="muted">
-          Open a system, select your artefacts, then click &ldquo;Continue to
-          pipeline selection&rdquo; to arrive here.
+          Open a system, select the artefacts to include, then use
+          &ldquo;Continue to pipeline selection&rdquo; from there.
         </p>
-        <Link href="/containers" className="button primary">
+        <Link href="/systems" className="button primary">
           Go to systems
         </Link>
       </div>
     );
   }
 
-  let description = "";
-  if (bundle.sourceType === "container" && bundle.sourceId) {
-    const container = await getContainer(bundle.sourceId);
-    description = container ? `System: ${container.name}` : "Artefact system";
+  let systemName: string | undefined;
+  let systemId: string | undefined;
+  let registryPreview: string | undefined;
+  if (bundle.sourceType === "system" && bundle.sourceId) {
+    const system = await getSystem(bundle.sourceId);
+    systemName = system?.name;
+    systemId = system?.id;
+    if (system) {
+      const selectedFileIds = new Set(bundle.selectedArtefactPaths);
+      registryPreview = buildRegistryYaml({ ...system, files: system.files.filter((file) => selectedFileIds.has(file.id)) });
+    }
   }
+
+  const repoRoot = process.env.FAME_REPO_ROOT
+    ? path.resolve(process.env.FAME_REPO_ROOT)
+    : path.resolve(process.cwd(), "..");
+  const promptTemplates = Object.fromEntries(await Promise.all(pipelinePresets.map(async (preset) => {
+    const selection = defaultPromptsForPipeline(preset.id);
+    const initial = await readFile(path.resolve(repoRoot, selection.initial), "utf8");
+    const iterative = selection.iter ? await readFile(path.resolve(repoRoot, selection.iter), "utf8") : undefined;
+    return [preset.id, { initial, iterative, source: "template" as const }];
+  })));
 
   return (
     <div className="stack">
       <section className="panel stack">
-        <p className="eyebrow">Step 3 · Choose pipeline</p>
-        <h2>Configure pipeline</h2>
-        <p>
-          Source: <strong>{bundle.repoKey}</strong>
-        </p>
+        <p className="eyebrow">Configure pipeline</p>
+        <h2>{systemName ?? bundle.repoKey}</h2>
         <p className="muted">
           Artefacts selected: {bundle.selectedArtefactPaths.length}
         </p>
-        {description ? <p className="muted">{description}</p> : null}
       </section>
 
-      <section className="panel stack">
-        <h3>Next workflow stages</h3>
-        <ol className="list">
-          <li>Step 4 · Preprocessing: normalize, parse, and optionally chunk/index the selected artefacts.</li>
-          <li>Step 5 · Model construction: run Claude over the prepared bundle.</li>
-          <li>Step 6 · Validation: structural, semantic, and logical checks.</li>
-          <li>Step 7 · Review outputs: raw JSON, validation report, graph rendering, and run comparison.</li>
-        </ol>
-      </section>
-
-      <PipelineForm bundleId={bundle.id} presets={pipelinePresets} />
+      <PipelineForm
+        bundleId={bundle.id}
+        presets={pipelinePresets}
+        promptTemplates={promptTemplates}
+        registryPreview={registryPreview}
+        backHref={systemId ? `/systems/${systemId}` : undefined}
+        backLabel={systemName ?? "Back to system"}
+      />
     </div>
   );
 }

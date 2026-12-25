@@ -6,7 +6,7 @@ export const pipelinePresets: PipelinePreset[] = [
     name: "Non-RAG / Single-stage",
     retrievalMode: "non-rag",
     promptingMode: "single-stage",
-    description: "Bundle artefacts directly into a single Claude extraction pass."
+    description: "Bundle selected artefacts directly into one extraction pass using the chosen model."
   },
   {
     id: "nonrag-iterative",
