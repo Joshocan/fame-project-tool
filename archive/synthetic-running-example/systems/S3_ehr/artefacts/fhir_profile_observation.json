@@ -1,0 +1,48 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ehr-observation",
+  "url": "http://ehr.local/fhir/StructureDefinition/ehr-observation",
+  "name": "SykehusjournalObservation",
+  "title": "Sykehusjournal Observation Profile",
+  "status": "active",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Observation",
+  "baseDefinition": "http://hl7.no/fhir/StructureDefinition/no-basis-Observation",
+  "derivation": "constraint",
+  "description": "Observation as stored in the hospital sykehusjournal (DIPS-style EHR). Each Observation corresponds to one validated laboratory result (svar) received via HL7 ORU^R01 or the laboratory REST API. Observations that come from the laboratory always have status='final' when first stored; the internal 'preliminary' status is never used for lab-sourced observations.",
+  "differential": {
+    "element": [
+      {
+        "id": "Observation.status",
+        "path": "Observation.status",
+        "min": 1,
+        "max": "1",
+        "fixedCode": "final",
+        "definition": "For lab-sourced Observations, status is 'final' on ingestion. Values outside {final, amended, corrected} are rejected."
+      },
+      {
+        "id": "Observation.subject",
+        "path": "Observation.subject",
+        "min": 1,
+        "max": "1",
+        "type": [{ "code": "Reference", "targetProfile": ["http://hl7.no/fhir/StructureDefinition/no-basis-Patient"] }]
+      },
+      {
+        "id": "Observation.code",
+        "path": "Observation.code",
+        "min": 1,
+        "max": "1",
+        "binding": { "strength": "required", "description": "LOINC coded value." }
+      },
+      {
+        "id": "Observation.identifier:externalOrder",
+        "path": "Observation.identifier",
+        "sliceName": "externalOrder",
+        "min": 1,
+        "max": "1",
+        "definition": "Placer order number carried through from the ordering system (e.g. the fastlegekontor's rekvisisjon id)."
+      }
+    ]
+  }
+}

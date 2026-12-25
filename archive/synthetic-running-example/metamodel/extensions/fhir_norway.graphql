@@ -1,0 +1,62 @@
+# FHIR Norge (no-basis-*) domain vocabulary extension.
+#
+# Per-system models (M1/M2/M3) attach these directives to indicate
+# alignment with Norwegian national profiles and identifier authorities.
+# Parallel to fhir_hl7.graphql (international FHIR); this file adds the
+# Norway-specific overlay.
+
+# --- Norwegian no-basis-* profile marker (attach to a DataConcept) ---
+directive @noBasisProfile(
+  name: String!           # e.g. "no-basis-Patient", "no-basis-Observation"
+  version: String = "2.1.0"
+) on OBJECT
+
+# --- Fødselsnummer (Folkeregisteret national personal identifier) ---
+# 11 digits: DDMMYY + 3 digits (individuensnummer) + 2 Mod-11 check digits.
+# Authority OID: 2.16.578.1.12.4.1.4.1 (Skatteetaten / Folkeregisteret).
+directive @fodselsnummer(
+  use: String = "official"        # official | usual | secondary
+) on FIELD_DEFINITION
+
+# --- D-nummer (temporary identifier for foreigners without fødselsnummer) ---
+# Format: first digit + 4 = DD (11 → 51, 15 → 55, etc.), rest same as fnr.
+directive @dNummer(use: String = "temp") on FIELD_DEFINITION
+
+# --- HPR-nummer (Helsepersonellregisteret, health-personnel registry) ---
+# 6- to 9-digit identifier issued to authorised clinical staff by
+# Helsedirektoratet. Non-clinical staff do NOT have one.
+# Authority OID: 2.16.578.1.12.4.1.4.4
+directive @hprNummer(
+  use: String = "official"
+) on FIELD_DEFINITION
+
+# --- HER-id (Helsetjenestens katalog — health services registry) ---
+# Identifier for a healthcare facility / department, used in
+# meldingsutveksling (message exchange) over Norsk Helsenett.
+directive @herId(
+  use: String = "official"
+) on FIELD_DEFINITION | OBJECT
+
+# --- Organisasjonsnummer (Brønnøysund registry) ---
+# 9-digit organisation number.
+directive @organisasjonsnummer(
+  use: String = "official"
+) on FIELD_DEFINITION | OBJECT
+
+# --- Norsk Helsenett (national health network) marker ---
+# Attach to an Interface that only accepts traffic via NHN.
+directive @norskHelsenett(
+  serviceType: String                 # e.g. "meldingsutveksling", "fhir-api"
+) on OBJECT
+
+# --- Kjernejournal (national patient summary) linkage ---
+# Attach to a DataConcept that is fed into or read from Kjernejournal.
+directive @kjernejournal(
+  role: String!                       # "producer" | "consumer" | "both"
+) on OBJECT | FIELD_DEFINITION
+
+# --- Helsenorge.no (national patient portal) ---
+# Attach to an Interface exposed via Helsenorge.
+directive @helsenorge(
+  channel: String                     # e.g. "innsyn", "meldinger", "digital-dialog"
+) on OBJECT

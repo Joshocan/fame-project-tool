@@ -1,0 +1,32 @@
+# Shared metamodel directives.
+#
+# Used by both core.graphql (SystemModel side) and
+# correspondence.graphql (CorrespondenceModel side) to attach
+# metamodel semantics to plain GraphQL type declarations.
+
+# ProvenanceLink attached to any element that carries traceability.
+# Multiple @justifiedBy directives may appear on the same target.
+directive @justifiedBy(
+  artefact: String!          # id from artefacts_registry.yaml (e.g. "S1.api_openapi")
+  role: ProvenanceRole!      # primary | corroborating | contradicting
+  excerpt: String!           # quoted snippet from the artefact
+) repeatable on OBJECT | FIELD_DEFINITION | ENUM_VALUE | ARGUMENT_DEFINITION
+
+# Element-level trust attributes (mirror ModelElement.confidence / status).
+directive @confidence(value: Float!) on OBJECT | FIELD_DEFINITION | ENUM_VALUE
+directive @status(value: TrustStatus!) on OBJECT | FIELD_DEFINITION | ENUM_VALUE
+
+# --- Enums shared across metamodel files ---
+
+enum ProvenanceRole {
+  primary
+  corroborating
+  contradicting
+}
+
+enum TrustStatus {
+  candidate
+  validated
+  trusted
+  rejected
+}

@@ -1,0 +1,209 @@
+# M1 — Semantic abstraction model for the fastlegekontor system (S1).
+#
+# Scope: static structure only. Behavioural elements (Capability,
+# Operation) are out of scope for v1.
+#
+# Norwegian context: patients identified by fødselsnummer
+# (Folkeregisteret); practitioners identified by HPR-nummer
+# (Helsepersonellregisteret). All external traffic runs over Norsk
+# Helsenett (NHN).
+
+schema @systemModel(scope: "Fastlegekontor / patient-facing practice") {
+  query: Query
+}
+type Query { _ping: String }
+
+# ============================================================
+# Component — the S1 fastlegekontor system itself
+# ============================================================
+
+type FastlegekontorSystem
+  @component(kind: system)
+  @justifiedBy(artefact: "S1.requirements", role: primary,
+               excerpt: "The system SHALL allow reception staff to register a new patient using the patient intake form.")
+{
+  scope: String
+}
+
+# ============================================================
+# Interfaces
+# ============================================================
+
+type FastlegekontorRestAPI
+  @interface_(kind: rest)
+  @justifiedBy(artefact: "S1.api_openapi", role: primary,
+               excerpt: "REST API for the family-doctor practice system (Fastlegekontor). Exposes patient, practitioner (fastlege), appointment, and encounter resources.")
+{
+  baseUrl: String
+}
+
+# Note: the outbound integration surface toward the sykehusjournal
+# (protocol, identifier mapping, message layout) is intentionally NOT
+# modelled as an S1 interface here — S1's own artefacts don't
+# describe it in enough detail to justify it as an owned interface.
+# It lives in the integration bundle (see archive/synthetic-running-example/integration/)
+# and appears there as cross-system evidence for the correspondences.
+# FR-6 in S1.requirements is the only trace on S1's side.
+
+# ============================================================
+# Data concepts
+# ============================================================
+
+type Patient
+  @dataConcept(kind: entity)
+  @noBasisProfile(name: "no-basis-Patient")
+  @justifiedBy(artefact: "S1.api_openapi", role: primary,
+               excerpt: "Patient: required [id, familyName, givenName, dateOfBirth, fodselsnummer]")
+  @justifiedBy(artefact: "S1.db_schema", role: corroborating,
+               excerpt: "CREATE TABLE patient (id UUID PRIMARY KEY, family_name TEXT NOT NULL, ..., fodselsnummer CHAR(11) NOT NULL UNIQUE)")
+  @justifiedBy(artefact: "S1.patient_intake_form", role: corroborating,
+               excerpt: "Family name (required), Given name (required), Date of birth (required), Fødselsnummer (required)")
+{
+  id: ID!             @attribute(datatype: "UUID")
+  familyName: String! @attribute
+  givenName: String!  @attribute
+  dateOfBirth: String! @attribute(datatype: "date")
+  fodselsnummer: String! @attribute
+    @fodselsnummer(use: "official")
+    @justifiedBy(artefact: "S1.patient_intake_form", role: primary,
+                 excerpt: "Fødselsnummer 11 digits from Folkeregisteret, Mod-11 validated.")
+    @justifiedBy(artefact: "S1.db_schema", role: corroborating,
+                 excerpt: "fodselsnummer CHAR(11) NOT NULL UNIQUE, -- Folkeregisteret national id")
+  address: String     @attribute(optional: true)
+}
+
+type Practitioner
+  @dataConcept(kind: entity)
+  @noBasisProfile(name: "no-basis-Practitioner")
+  @justifiedBy(artefact: "S1.fhir_practitioner", role: primary,
+               excerpt: "A Practitioner is a clinician holding an HPR-registered role (allmennlege, sykepleier, or spesialist). Administrative staff (helsesekretær) are NOT modelled as Practitioners.")
+  @justifiedBy(artefact: "S1.requirements", role: corroborating,
+               excerpt: "In this system, a Practitioner denotes a clinician with an HPR-registered role (allmennlege, sykepleier, spesialist). Administrative staff (helsesekretær, merkantile ansatte) are not modelled as practitioners.")
+{
+  id: ID!         @attribute(datatype: "UUID")
+  familyName: String! @attribute
+  hprNummer: String!  @attribute
+    @hprNummer(use: "official")
+  role: String!   @attribute
+}
+
+type Appointment
+  @dataConcept(kind: event)
+  @justifiedBy(artefact: "S1.api_openapi", role: primary,
+               excerpt: "Book a new appointment (time) for a patient with a practitioner.")
+  @justifiedBy(artefact: "S1.workflow_appointment", role: corroborating,
+               excerpt: "An Appointment is created with patientId, practitionerId, and scheduledFor.")
+{
+  id: ID!            @attribute(datatype: "UUID")
+  patientId: ID!     @attribute @relationship(kind: association)
+  practitionerId: ID! @attribute @relationship(kind: association)
+  scheduledFor: String! @attribute(datatype: "datetime")
+}
+
+type Encounter
+  @dataConcept(kind: event)
+  @justifiedBy(artefact: "S1.workflow_appointment", role: primary,
+               excerpt: "The Practitioner clicks 'Start konsultasjon', which creates an Encounter linked to the originating Appointment")
+  @justifiedBy(artefact: "S1.db_schema", role: corroborating,
+               excerpt: "CREATE TABLE encounter (id UUID PRIMARY KEY, patient_id UUID NOT NULL, practitioner_id UUID NOT NULL, appointment_id UUID NOT NULL, ...)")
+{
+  id: ID!            @attribute(datatype: "UUID")
+  patientId: ID!     @attribute @relationship(kind: association)
+  practitionerId: ID! @attribute @relationship(kind: association)
+  appointmentId: ID! @attribute @relationship(kind: association)
+  startedAt: String! @attribute(datatype: "datetime")
+  endedAt: String    @attribute(datatype: "datetime", optional: true)
+}
+
+# Note: from S1's perspective, LabRequest (rekvisisjon) is a SINGLE
+# opaque referral. It does NOT enumerate analyses or specimens. See
+# C2 in the correspondence model: this concept is refined by S2 into
+# (TestOrder, Specimen).
+type LabRequest
+  @dataConcept(kind: document)
+  @justifiedBy(artefact: "S1.workflow_appointment", role: primary,
+               excerpt: "The practice treats the LabRequest as a single opaque referral. It carries a clinical-context free-text field but does NOT enumerate individual analyses or specimen collection instructions.")
+  @justifiedBy(artefact: "S1.requirements", role: corroborating,
+               excerpt: "The practice does not decide which specific analyses are performed or how specimens (prøver) are collected. That is the responsibility of the receiving laboratory system.")
+{
+  id: ID!              @attribute(datatype: "UUID")
+  encounterId: ID!     @attribute @relationship(kind: association)
+  patientId: ID!       @attribute @relationship(kind: association)   # LabRequest isFor Patient
+  requestedBy: ID!     @attribute @relationship(kind: association)   # Practitioner authorizes LabRequest
+  requestedAt: String! @attribute(datatype: "datetime")
+  clinicalContext: String @attribute(optional: true)
+  externalRef: String  @attribute(optional: true)
+}
+
+# RequestedTest — an individual analysis spelled out inside a
+# LabRequest. From the practice's perspective this is what the
+# clinician wants done ("please measure hemoglobin"). It's the S1
+# counterpart to S2.LaboratoryTest — see C3.
+type RequestedTest
+  @dataConcept(kind: entity)
+  @justifiedBy(artefact: "S1.workflow_appointment", role: primary,
+               excerpt: "The practice treats the LabRequest as a single opaque referral")
+  @justifiedBy(artefact: "S1.requirements", role: corroborating,
+               excerpt: "The practice does not decide which specific analyses are performed or how specimens (prøver) are collected. That is the responsibility of the receiving laboratory system.")
+{
+  id: ID!            @attribute(datatype: "UUID")
+  labRequestId: ID!  @attribute @relationship(kind: composition)     # LabRequest specifies RequestedTest
+  testCode: String!  @attribute
+    @loinc(code: "718-7", display: "Hemoglobin [Mass/volume] in Blood")
+  display: String    @attribute(optional: true)
+  justifiedBySymptomId: ID @attribute(optional: true)                # Symptom justifies RequestedTest
+}
+
+# Symptom — the clinical justification captured during a Konsultasjon
+# that motivates one or more RequestedTests.
+type Symptom
+  @dataConcept(kind: entity)
+  @justifiedBy(artefact: "S1.workflow_appointment", role: primary,
+               excerpt: "Journal notes, observations, and any prescriptions are captured in a separate clinical-notes subsystem")
+{
+  id: ID!            @attribute(datatype: "UUID")
+  encounterId: ID!   @attribute @relationship(kind: association)     # captured during an Encounter
+  patientId: ID!     @attribute @relationship(kind: association)     # Patient exhibits Symptom
+  code: String       @attribute(optional: true)                      # SNOMED preferred; free text acceptable
+  description: String! @attribute
+}
+
+# ============================================================
+# Relationships
+# ============================================================
+
+type PatientHasAppointments
+  @relationship(kind: association)
+  @constraint(kind: cardinality, expression: "Patient 1 → Appointment 0..*")
+
+type EncounterProducesLabRequests
+  @relationship(kind: composition)
+  @constraint(kind: cardinality, expression: "Encounter 1 → LabRequest 0..*")
+
+type LabRequestSpecifiesRequestedTests
+  @relationship(kind: composition)
+  @constraint(kind: cardinality, expression: "LabRequest 1 → RequestedTest 1..*")
+
+type PatientExhibitsSymptoms
+  @relationship(kind: association)
+  @constraint(kind: cardinality, expression: "Patient 1 → Symptom 0..*")
+
+type SymptomJustifiesRequestedTest
+  @relationship(kind: association)
+  @constraint(kind: cardinality, expression: "Symptom 1 → RequestedTest 0..*")
+
+# ============================================================
+# Constraints
+# ============================================================
+
+type FodselsnummerUnique
+  @constraint(kind: uniqueness, expression: "Patient.fodselsnummer is UNIQUE", formal: true)
+  @justifiedBy(artefact: "S1.db_schema", role: primary,
+               excerpt: "fodselsnummer CHAR(11) NOT NULL UNIQUE")
+
+type NoOverlappingAppointments
+  @constraint(kind: invariant,
+              expression: "no two Appointments share (practitionerId, scheduledFor)",
+              formal: true)
+  @justifiedBy(artefact: "S1.requirements", role: primary,
+               excerpt: "Overlapping appointments for the same Practitioner are rejected.")

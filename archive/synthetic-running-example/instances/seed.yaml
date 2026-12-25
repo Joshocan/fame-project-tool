@@ -1,0 +1,254 @@
+# Seed data for the running example — Norwegian healthcare context.
+# `scripts/instantiate_models.py` reads this file and expands each
+# patient's scenarios into full cross-system instances (S1
+# Fastlegekontor, S2 Sykehuslaboratorium, S3 Sykehusjournal),
+# respecting the correspondences.
+#
+# All fødselsnummer values below are synthetic but Mod-11-valid
+# (they will pass dobbelt-Mod-11 validation). They were computed
+# from DOB + individuensnummer combinations chosen to avoid real
+# persons.
+#
+# Every patient's `scenarios` list drives what data appears in
+# each system. Scenario `kind`:
+#   routine_bloods         — full walk: S1 → S2 → S3
+#   cancelled_lab_request  — S1.LabRequest only, no S2/S3         (C2 falsifier)
+#   consultation_only      — S1.Encounter only, no LabRequest     (baseline noise)
+#
+# Scenario `outcome` (only used by `routine_bloods`):
+#   all_final              — ValidatedTest.status = 'final',    → S3.Observation exists
+#   entered_in_error       — ValidatedTest.status = 'entered-in-error', NOT exported → no S3.Observation   (C5 falsifier)
+#
+# Patient `fodselsnummer`:
+#   present + same value on both S1 and S3         → C3 equivalence holds
+#   null (Patient exists on S3 by MRN only)        → C3 equivalence does NOT hold  (C3 falsifier)
+
+# ------------------------------------------------------------
+# S1 practitioners (all HPR-registered, per S1 requirements)
+# ------------------------------------------------------------
+practitioners:
+  - id: S1-PRAC-014
+    familyName: Solberg
+    hprNummer: "041237"
+    role: allmennlege
+  - id: S1-PRAC-021
+    familyName: Meyer
+    hprNummer: "052041"
+    role: sykepleier
+
+# ------------------------------------------------------------
+# S2 lab technicians (bioingeniører). All HPR-registered.
+# ------------------------------------------------------------
+technicians:
+  - id: S2-BIO-007
+    familyName: Karlsen
+    hprNummer: "066124"
+    role: "bioingeniør"
+  - id: S2-BIO-014
+    familyName: Aas
+    hprNummer: "071583"
+    role: "bioingeniør"
+
+# ------------------------------------------------------------
+# S3 klinikere (may or may not have hprNummer; per S3
+# `Kliniker` covers admin staff too — see C1 mismatch).
+# The mix of HPR-registered vs. helsesekretær strengthens
+# the C1 signal.
+# ------------------------------------------------------------
+clinicians:
+  - id: S3-CLIN-2201
+    familyName: Berg
+    role: helsesekretær
+    hprNummer: null
+  - id: S3-CLIN-2210
+    familyName: Owusu
+    role: overlege
+    hprNummer: "087611"
+  - id: S3-CLIN-2211
+    familyName: Nilsen
+    role: helsesekretær
+    hprNummer: null
+  - id: S3-CLIN-2212
+    familyName: Chen
+    role: sykepleier
+    hprNummer: "093407"
+  - id: S3-CLIN-2213
+    familyName: Novak
+    role: helsesekretær
+    hprNummer: null
+
+# ------------------------------------------------------------
+# Patients & scenarios
+# ------------------------------------------------------------
+patients:
+
+  # --- A: clean case — routine bloods, all final ---
+  - id: PAT-A
+    fodselsnummer: "03117440159"
+    familyName: Nordmann
+    givenName: Ola
+    dateOfBirth: "1974-11-03"
+    address: "Storgata 12, 0184 Oslo"
+    hospitalMrn: "PAS-778201"
+    scenarios:
+      - kind: routine_bloods
+        date: "2026-07-16"
+        practitionerId: S1-PRAC-014
+        s3EncounterClinicianId: S3-CLIN-2201
+        reportingClinicianId: S3-CLIN-2210
+        clinicalContext: "Rutine-blodprøver: FBC og nyrefunksjon."
+        symptom: "Fatigue and mild dizziness reported over the past two weeks."
+        tests: ["718-7", "2160-0"]
+        outcome: all_final
+        results:
+          "718-7":  { value: 13.6, unit: "g/dL",   range: "12.0-16.0", interpretation: "Innenfor referanseområdet." }
+          "2160-0": { value: 0.94, unit: "mg/dL",  range: "0.7-1.3",   interpretation: "Innenfor referanseområdet." }
+
+  # --- B: C5 falsifier — ValidatedTest entered-in-error, no S3.Observation ---
+  - id: PAT-B
+    fodselsnummer: "30086240005"
+    familyName: Hansen
+    givenName: Kari
+    dateOfBirth: "1962-08-30"
+    address: "Ashehaugveien 34, 5006 Bergen"
+    hospitalMrn: "PAS-780110"
+    scenarios:
+      - kind: routine_bloods
+        date: "2026-07-17"
+        practitionerId: S1-PRAC-021
+        s3EncounterClinicianId: S3-CLIN-2211
+        clinicalContext: "Fastende glukose-kontroll."
+        symptom: "Polydipsia and unexplained weight loss."
+        tests: ["2345-7"]
+        outcome: entered_in_error        # << C5 FALSIFIER
+        results:
+          "2345-7": { value: 85.0, unit: "mg/dL", range: "70-99", interpretation: "Analysator prøveblanding — svar ugyldiggjort." }
+
+  # --- C: C3 falsifier — no fødselsnummer; S3 record identified by MRN only ---
+  - id: PAT-C
+    fodselsnummer: null                   # << C3 FALSIFIER
+    familyName: Berg
+    givenName: Ingrid
+    dateOfBirth: "1988-05-12"
+    address: "Kongens gate 5, 7013 Trondheim"
+    hospitalMrn: "PAS-778999"
+    # Note: this patient exists ON S3 ONLY (no fødselsnummer ⇒
+    # not registered at the fastlegekontor). Rendered as an S3
+    # Patient + Kliniker-authored Encounter with no lab work.
+    s3Only: true
+    scenarios:
+      - kind: consultation_only
+        date: "2026-07-15"
+        s3EncounterClinicianId: S3-CLIN-2201
+
+  # --- D: C2 falsifier — LabRequest created, then cancelled (no S2 downstream) ---
+  - id: PAT-D
+    fodselsnummer: "22035540168"
+    familyName: Ahmed
+    givenName: Yusuf
+    dateOfBirth: "1955-03-22"
+    address: "Kirkegata 88, 4006 Stavanger"
+    hospitalMrn: "PAS-777050"
+    scenarios:
+      - kind: cancelled_lab_request       # << C2 FALSIFIER
+        date: "2026-07-18"
+        practitionerId: S1-PRAC-014
+        clinicalContext: "Hemoglobin — kansellert etter at pasienten avstod fra prøvetaking."
+        symptom: "Recurrent throat infections — patient declined bloodwork."
+        tests: ["6690-2"]
+
+  # --- E: clean case — single test ---
+  - id: PAT-E
+    fodselsnummer: "14029140023"
+    familyName: Larsen
+    givenName: Nora
+    dateOfBirth: "1991-02-14"
+    address: "Domkirkeplassen 17, 4611 Kristiansand"
+    hospitalMrn: "PAS-778333"
+    scenarios:
+      - kind: routine_bloods
+        date: "2026-07-14"
+        practitionerId: S1-PRAC-014
+        s3EncounterClinicianId: S3-CLIN-2212
+        reportingClinicianId: S3-CLIN-2210
+        clinicalContext: "Baseline hemoglobin."
+        symptom: "Pre-employment health check — no active symptoms."
+        tests: ["718-7"]
+        outcome: all_final
+        results:
+          "718-7": { value: 15.2, unit: "g/dL", range: "12.0-16.0", interpretation: "Innenfor referanseområdet." }
+
+  # --- F: multi-encounter case — same patient, two lab requests ---
+  - id: PAT-F
+    fodselsnummer: "15068040164"
+    familyName: Solheim
+    givenName: Anders
+    dateOfBirth: "1980-06-15"
+    address: "Hillevågsveien 3, 4016 Stavanger"
+    hospitalMrn: "PAS-777800"
+    scenarios:
+      - kind: routine_bloods
+        date: "2026-07-10"
+        practitionerId: S1-PRAC-014
+        s3EncounterClinicianId: S3-CLIN-2201
+        reportingClinicianId: S3-CLIN-2210
+        clinicalContext: "Etter-ferie-kontroll: glukose + kreatinin."
+        symptom: "Family history of type 2 diabetes; routine annual monitoring."
+        tests: ["2345-7", "2160-0"]
+        outcome: all_final
+        results:
+          "2345-7": { value: 92.0, unit: "mg/dL", range: "70-99",   interpretation: "Øvre normalgrense." }
+          "2160-0": { value: 1.15, unit: "mg/dL", range: "0.7-1.3", interpretation: "Innenfor referanseområdet." }
+      - kind: routine_bloods
+        date: "2026-07-18"
+        practitionerId: S1-PRAC-014
+        s3EncounterClinicianId: S3-CLIN-2213
+        reportingClinicianId: S3-CLIN-2210
+        clinicalContext: "Gjentatt WBC etter hematologisk anbefaling."
+        symptom: "Follow-up on previously elevated white cell count."
+        tests: ["6690-2"]
+        outcome: all_final
+        results:
+          "6690-2": { value: 7.4, unit: "10*3/uL", range: "4.0-11.0", interpretation: "Innenfor referanseområdet." }
+
+  # --- G: normal case, single-test, elevated creatinine ---
+  - id: PAT-G
+    fodselsnummer: "27037240066"
+    familyName: El-Sayed
+    givenName: Fatima
+    dateOfBirth: "1972-03-27"
+    address: "Bjørnsons gate 9, 0473 Oslo"
+    hospitalMrn: "PAS-778120"
+    scenarios:
+      - kind: routine_bloods
+        date: "2026-07-12"
+        practitionerId: S1-PRAC-021
+        s3EncounterClinicianId: S3-CLIN-2211
+        reportingClinicianId: S3-CLIN-2210
+        clinicalContext: "Nyrefunksjonskontroll."
+        symptom: "Reduced urine output over several days."
+        tests: ["2160-0"]
+        outcome: all_final
+        results:
+          "2160-0": { value: 1.42, unit: "mg/dL", range: "0.7-1.3", interpretation: "Lett forhøyet — gjentakelse om 6 uker." }
+
+  # --- H: clean case — glucose only ---
+  - id: PAT-H
+    fodselsnummer: "04128540046"
+    familyName: "Bjørk"
+    givenName: Signe
+    dateOfBirth: "1985-12-04"
+    address: "Grønlandsleiret 22, 0190 Oslo"
+    hospitalMrn: "PAS-779010"
+    scenarios:
+      - kind: routine_bloods
+        date: "2026-07-13"
+        practitionerId: S1-PRAC-014
+        s3EncounterClinicianId: S3-CLIN-2212
+        reportingClinicianId: S3-CLIN-2210
+        clinicalContext: "Årlig helsekontroll."
+        symptom: "Annual review — no active symptoms."
+        tests: ["2345-7"]
+        outcome: all_final
+        results:
+          "2345-7": { value: 78.0, unit: "mg/dL", range: "70-99", interpretation: "Innenfor referanseområdet." }

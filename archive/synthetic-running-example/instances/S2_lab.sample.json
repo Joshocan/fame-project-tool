@@ -1,0 +1,820 @@
+{
+  "model": "M2",
+  "system": "S2_lab",
+  "instances": {
+    "LabTechnician": [
+      {
+        "id": "S2-BIO-007",
+        "familyName": "Karlsen",
+        "hprNummer": "066124",
+        "role": "bioingeni\u00f8r",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "A qualified laboratory scientist (bioingeni\u00f8r / lab-medisiner) SHALL review each TestResult and, if acceptable, promote it to a ValidatedTest with status = final."
+          }
+        ]
+      },
+      {
+        "id": "S2-BIO-014",
+        "familyName": "Aas",
+        "hprNummer": "071583",
+        "role": "bioingeni\u00f8r",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "A qualified laboratory scientist (bioingeni\u00f8r / lab-medisiner) SHALL review each TestResult and, if acceptable, promote it to a ValidatedTest with status = final."
+          }
+        ]
+      }
+    ],
+    "SubjectOfCare": [
+      {
+        "id": "S2-SOC-PAT-A",
+        "fodselsnummer": "03117440159",
+        "displayName": "Ola Nordmann",
+        "_provenance": [
+          {
+            "artefact": "S2.hl7_message_spec",
+            "role": "primary",
+            "excerpt": "PID-3 - external patient identifier (typically f\u00f8dselsnummer from Folkeregisteret, OID: urn:oid:2.16.578.1.12.4.1.4.1)"
+          }
+        ]
+      },
+      {
+        "id": "S2-SOC-PAT-B",
+        "fodselsnummer": "30086240005",
+        "displayName": "Kari Hansen",
+        "_provenance": [
+          {
+            "artefact": "S2.hl7_message_spec",
+            "role": "primary",
+            "excerpt": "PID-3 - external patient identifier (typically f\u00f8dselsnummer from Folkeregisteret, OID: urn:oid:2.16.578.1.12.4.1.4.1)"
+          }
+        ]
+      },
+      {
+        "id": "S2-SOC-PAT-E",
+        "fodselsnummer": "14029140023",
+        "displayName": "Nora Larsen",
+        "_provenance": [
+          {
+            "artefact": "S2.hl7_message_spec",
+            "role": "primary",
+            "excerpt": "PID-3 - external patient identifier (typically f\u00f8dselsnummer from Folkeregisteret, OID: urn:oid:2.16.578.1.12.4.1.4.1)"
+          }
+        ]
+      },
+      {
+        "id": "S2-SOC-PAT-F",
+        "fodselsnummer": "15068040164",
+        "displayName": "Anders Solheim",
+        "_provenance": [
+          {
+            "artefact": "S2.hl7_message_spec",
+            "role": "primary",
+            "excerpt": "PID-3 - external patient identifier (typically f\u00f8dselsnummer from Folkeregisteret, OID: urn:oid:2.16.578.1.12.4.1.4.1)"
+          }
+        ]
+      },
+      {
+        "id": "S2-SOC-PAT-G",
+        "fodselsnummer": "27037240066",
+        "displayName": "Fatima El-Sayed",
+        "_provenance": [
+          {
+            "artefact": "S2.hl7_message_spec",
+            "role": "primary",
+            "excerpt": "PID-3 - external patient identifier (typically f\u00f8dselsnummer from Folkeregisteret, OID: urn:oid:2.16.578.1.12.4.1.4.1)"
+          }
+        ]
+      },
+      {
+        "id": "S2-SOC-PAT-H",
+        "fodselsnummer": "04128540046",
+        "displayName": "Signe Bj\u00f8rk",
+        "_provenance": [
+          {
+            "artefact": "S2.hl7_message_spec",
+            "role": "primary",
+            "excerpt": "PID-3 - external patient identifier (typically f\u00f8dselsnummer from Folkeregisteret, OID: urn:oid:2.16.578.1.12.4.1.4.1)"
+          }
+        ]
+      }
+    ],
+    "TestOrder": [
+      {
+        "id": "TO-PAT-A-1-1",
+        "externalOrderId": "S1-LR-PAT-A-1",
+        "subjectOfCareId": "S2-SOC-PAT-A",
+        "patientExternalId": "03117440159",
+        "orderingFacility": "LEGEKONTOR-01",
+        "testCode": "718-7",
+        "priority": "routine",
+        "orderedAt": "2026-07-16T09:22:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "TO-PAT-A-1-2",
+        "externalOrderId": "S1-LR-PAT-A-1",
+        "subjectOfCareId": "S2-SOC-PAT-A",
+        "patientExternalId": "03117440159",
+        "orderingFacility": "LEGEKONTOR-01",
+        "testCode": "2160-0",
+        "priority": "routine",
+        "orderedAt": "2026-07-16T09:22:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "TO-PAT-B-1-1",
+        "externalOrderId": "S1-LR-PAT-B-1",
+        "subjectOfCareId": "S2-SOC-PAT-B",
+        "patientExternalId": "30086240005",
+        "orderingFacility": "LEGEKONTOR-01",
+        "testCode": "2345-7",
+        "priority": "routine",
+        "orderedAt": "2026-07-17T09:22:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "TO-PAT-E-1-1",
+        "externalOrderId": "S1-LR-PAT-E-1",
+        "subjectOfCareId": "S2-SOC-PAT-E",
+        "patientExternalId": "14029140023",
+        "orderingFacility": "LEGEKONTOR-01",
+        "testCode": "718-7",
+        "priority": "routine",
+        "orderedAt": "2026-07-14T09:22:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "TO-PAT-F-1-1",
+        "externalOrderId": "S1-LR-PAT-F-1",
+        "subjectOfCareId": "S2-SOC-PAT-F",
+        "patientExternalId": "15068040164",
+        "orderingFacility": "LEGEKONTOR-01",
+        "testCode": "2345-7",
+        "priority": "routine",
+        "orderedAt": "2026-07-10T09:22:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "TO-PAT-F-1-2",
+        "externalOrderId": "S1-LR-PAT-F-1",
+        "subjectOfCareId": "S2-SOC-PAT-F",
+        "patientExternalId": "15068040164",
+        "orderingFacility": "LEGEKONTOR-01",
+        "testCode": "2160-0",
+        "priority": "routine",
+        "orderedAt": "2026-07-10T09:22:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "TO-PAT-F-2-1",
+        "externalOrderId": "S1-LR-PAT-F-2",
+        "subjectOfCareId": "S2-SOC-PAT-F",
+        "patientExternalId": "15068040164",
+        "orderingFacility": "LEGEKONTOR-01",
+        "testCode": "6690-2",
+        "priority": "routine",
+        "orderedAt": "2026-07-18T09:22:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "TO-PAT-G-1-1",
+        "externalOrderId": "S1-LR-PAT-G-1",
+        "subjectOfCareId": "S2-SOC-PAT-G",
+        "patientExternalId": "27037240066",
+        "orderingFacility": "LEGEKONTOR-01",
+        "testCode": "2160-0",
+        "priority": "routine",
+        "orderedAt": "2026-07-12T09:22:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "TO-PAT-H-1-1",
+        "externalOrderId": "S1-LR-PAT-H-1",
+        "subjectOfCareId": "S2-SOC-PAT-H",
+        "patientExternalId": "04128540046",
+        "orderingFacility": "LEGEKONTOR-01",
+        "testCode": "2345-7",
+        "priority": "routine",
+        "orderedAt": "2026-07-13T09:22:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      }
+    ],
+    "Specimen": [
+      {
+        "id": "SPM-PAT-A-1-1",
+        "testOrderId": "TO-PAT-A-1-1",
+        "specimenType": "whole_blood",
+        "collectedAt": "2026-07-16T09:34:00Z",
+        "collectedBy": "S2-BIO-014",
+        "containerType": "EDTA",
+        "volumeMl": 5.0,
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "For every TestOrder, a Specimen record SHALL be created at the moment the physical sample (pr\u00f8ve) is drawn."
+          }
+        ]
+      },
+      {
+        "id": "SPM-PAT-A-1-2",
+        "testOrderId": "TO-PAT-A-1-2",
+        "specimenType": "serum",
+        "collectedAt": "2026-07-16T09:34:00Z",
+        "collectedBy": "S2-BIO-014",
+        "containerType": "SST",
+        "volumeMl": 5.0,
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "For every TestOrder, a Specimen record SHALL be created at the moment the physical sample (pr\u00f8ve) is drawn."
+          }
+        ]
+      },
+      {
+        "id": "SPM-PAT-B-1-1",
+        "testOrderId": "TO-PAT-B-1-1",
+        "specimenType": "serum",
+        "collectedAt": "2026-07-17T09:34:00Z",
+        "collectedBy": "S2-BIO-014",
+        "containerType": "SST",
+        "volumeMl": 5.0,
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "For every TestOrder, a Specimen record SHALL be created at the moment the physical sample (pr\u00f8ve) is drawn."
+          }
+        ]
+      },
+      {
+        "id": "SPM-PAT-E-1-1",
+        "testOrderId": "TO-PAT-E-1-1",
+        "specimenType": "whole_blood",
+        "collectedAt": "2026-07-14T09:34:00Z",
+        "collectedBy": "S2-BIO-014",
+        "containerType": "EDTA",
+        "volumeMl": 5.0,
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "For every TestOrder, a Specimen record SHALL be created at the moment the physical sample (pr\u00f8ve) is drawn."
+          }
+        ]
+      },
+      {
+        "id": "SPM-PAT-F-1-1",
+        "testOrderId": "TO-PAT-F-1-1",
+        "specimenType": "serum",
+        "collectedAt": "2026-07-10T09:34:00Z",
+        "collectedBy": "S2-BIO-014",
+        "containerType": "SST",
+        "volumeMl": 5.0,
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "For every TestOrder, a Specimen record SHALL be created at the moment the physical sample (pr\u00f8ve) is drawn."
+          }
+        ]
+      },
+      {
+        "id": "SPM-PAT-F-1-2",
+        "testOrderId": "TO-PAT-F-1-2",
+        "specimenType": "serum",
+        "collectedAt": "2026-07-10T09:34:00Z",
+        "collectedBy": "S2-BIO-014",
+        "containerType": "SST",
+        "volumeMl": 5.0,
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "For every TestOrder, a Specimen record SHALL be created at the moment the physical sample (pr\u00f8ve) is drawn."
+          }
+        ]
+      },
+      {
+        "id": "SPM-PAT-F-2-1",
+        "testOrderId": "TO-PAT-F-2-1",
+        "specimenType": "whole_blood",
+        "collectedAt": "2026-07-18T09:34:00Z",
+        "collectedBy": "S2-BIO-014",
+        "containerType": "EDTA",
+        "volumeMl": 5.0,
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "For every TestOrder, a Specimen record SHALL be created at the moment the physical sample (pr\u00f8ve) is drawn."
+          }
+        ]
+      },
+      {
+        "id": "SPM-PAT-G-1-1",
+        "testOrderId": "TO-PAT-G-1-1",
+        "specimenType": "serum",
+        "collectedAt": "2026-07-12T09:34:00Z",
+        "collectedBy": "S2-BIO-014",
+        "containerType": "SST",
+        "volumeMl": 5.0,
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "For every TestOrder, a Specimen record SHALL be created at the moment the physical sample (pr\u00f8ve) is drawn."
+          }
+        ]
+      },
+      {
+        "id": "SPM-PAT-H-1-1",
+        "testOrderId": "TO-PAT-H-1-1",
+        "specimenType": "serum",
+        "collectedAt": "2026-07-13T09:34:00Z",
+        "collectedBy": "S2-BIO-014",
+        "containerType": "SST",
+        "volumeMl": 5.0,
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "For every TestOrder, a Specimen record SHALL be created at the moment the physical sample (pr\u00f8ve) is drawn."
+          }
+        ]
+      }
+    ],
+    "LaboratoryTest": [
+      {
+        "id": "LT-PAT-A-1-1",
+        "testOrderId": "TO-PAT-A-1-1",
+        "specimenId": "SPM-PAT-A-1-1",
+        "testCode": "718-7",
+        "runAt": "2026-07-16T10:45:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "LT-PAT-A-1-2",
+        "testOrderId": "TO-PAT-A-1-2",
+        "specimenId": "SPM-PAT-A-1-2",
+        "testCode": "2160-0",
+        "runAt": "2026-07-16T10:45:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "LT-PAT-B-1-1",
+        "testOrderId": "TO-PAT-B-1-1",
+        "specimenId": "SPM-PAT-B-1-1",
+        "testCode": "2345-7",
+        "runAt": "2026-07-17T10:45:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "LT-PAT-E-1-1",
+        "testOrderId": "TO-PAT-E-1-1",
+        "specimenId": "SPM-PAT-E-1-1",
+        "testCode": "718-7",
+        "runAt": "2026-07-14T10:45:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "LT-PAT-F-1-1",
+        "testOrderId": "TO-PAT-F-1-1",
+        "specimenId": "SPM-PAT-F-1-1",
+        "testCode": "2345-7",
+        "runAt": "2026-07-10T10:45:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "LT-PAT-F-1-2",
+        "testOrderId": "TO-PAT-F-1-2",
+        "specimenId": "SPM-PAT-F-1-2",
+        "testCode": "2160-0",
+        "runAt": "2026-07-10T10:45:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "LT-PAT-F-2-1",
+        "testOrderId": "TO-PAT-F-2-1",
+        "specimenId": "SPM-PAT-F-2-1",
+        "testCode": "6690-2",
+        "runAt": "2026-07-18T10:45:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "LT-PAT-G-1-1",
+        "testOrderId": "TO-PAT-G-1-1",
+        "specimenId": "SPM-PAT-G-1-1",
+        "testCode": "2160-0",
+        "runAt": "2026-07-12T10:45:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      },
+      {
+        "id": "LT-PAT-H-1-1",
+        "testOrderId": "TO-PAT-H-1-1",
+        "specimenId": "SPM-PAT-H-1-1",
+        "testCode": "2345-7",
+        "runAt": "2026-07-13T10:45:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.data_dictionary",
+            "role": "primary",
+            "excerpt": "TestOrder - Internal record representing exactly one analysis to be performed."
+          }
+        ]
+      }
+    ],
+    "ResultValue": [
+      {
+        "id": "RV-PAT-A-1-1",
+        "laboratoryTestId": "LT-PAT-A-1-1",
+        "valueNumeric": 13.6,
+        "valueString": null,
+        "unit": "g/dL",
+        "referenceRange": "12.0-16.0",
+        "producedAt": "2026-07-16T11:12:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "The analyser produces a TestResult per (TestOrder, Specimen) pair. Results are held in a preliminary state until reviewed."
+          }
+        ]
+      },
+      {
+        "id": "RV-PAT-A-1-2",
+        "laboratoryTestId": "LT-PAT-A-1-2",
+        "valueNumeric": 0.94,
+        "valueString": null,
+        "unit": "mg/dL",
+        "referenceRange": "0.7-1.3",
+        "producedAt": "2026-07-16T11:12:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "The analyser produces a TestResult per (TestOrder, Specimen) pair. Results are held in a preliminary state until reviewed."
+          }
+        ]
+      },
+      {
+        "id": "RV-PAT-B-1-1",
+        "laboratoryTestId": "LT-PAT-B-1-1",
+        "valueNumeric": 85.0,
+        "valueString": null,
+        "unit": "mg/dL",
+        "referenceRange": "70-99",
+        "producedAt": "2026-07-17T11:12:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "The analyser produces a TestResult per (TestOrder, Specimen) pair. Results are held in a preliminary state until reviewed."
+          }
+        ]
+      },
+      {
+        "id": "RV-PAT-E-1-1",
+        "laboratoryTestId": "LT-PAT-E-1-1",
+        "valueNumeric": 15.2,
+        "valueString": null,
+        "unit": "g/dL",
+        "referenceRange": "12.0-16.0",
+        "producedAt": "2026-07-14T11:12:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "The analyser produces a TestResult per (TestOrder, Specimen) pair. Results are held in a preliminary state until reviewed."
+          }
+        ]
+      },
+      {
+        "id": "RV-PAT-F-1-1",
+        "laboratoryTestId": "LT-PAT-F-1-1",
+        "valueNumeric": 92.0,
+        "valueString": null,
+        "unit": "mg/dL",
+        "referenceRange": "70-99",
+        "producedAt": "2026-07-10T11:12:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "The analyser produces a TestResult per (TestOrder, Specimen) pair. Results are held in a preliminary state until reviewed."
+          }
+        ]
+      },
+      {
+        "id": "RV-PAT-F-1-2",
+        "laboratoryTestId": "LT-PAT-F-1-2",
+        "valueNumeric": 1.15,
+        "valueString": null,
+        "unit": "mg/dL",
+        "referenceRange": "0.7-1.3",
+        "producedAt": "2026-07-10T11:12:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "The analyser produces a TestResult per (TestOrder, Specimen) pair. Results are held in a preliminary state until reviewed."
+          }
+        ]
+      },
+      {
+        "id": "RV-PAT-F-2-1",
+        "laboratoryTestId": "LT-PAT-F-2-1",
+        "valueNumeric": 7.4,
+        "valueString": null,
+        "unit": "10*3/uL",
+        "referenceRange": "4.0-11.0",
+        "producedAt": "2026-07-18T11:12:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "The analyser produces a TestResult per (TestOrder, Specimen) pair. Results are held in a preliminary state until reviewed."
+          }
+        ]
+      },
+      {
+        "id": "RV-PAT-G-1-1",
+        "laboratoryTestId": "LT-PAT-G-1-1",
+        "valueNumeric": 1.42,
+        "valueString": null,
+        "unit": "mg/dL",
+        "referenceRange": "0.7-1.3",
+        "producedAt": "2026-07-12T11:12:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "The analyser produces a TestResult per (TestOrder, Specimen) pair. Results are held in a preliminary state until reviewed."
+          }
+        ]
+      },
+      {
+        "id": "RV-PAT-H-1-1",
+        "laboratoryTestId": "LT-PAT-H-1-1",
+        "valueNumeric": 78.0,
+        "valueString": null,
+        "unit": "mg/dL",
+        "referenceRange": "70-99",
+        "producedAt": "2026-07-13T11:12:00Z",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "The analyser produces a TestResult per (TestOrder, Specimen) pair. Results are held in a preliminary state until reviewed."
+          }
+        ]
+      }
+    ],
+    "ValidatedTest": [
+      {
+        "id": "VT-PAT-A-1-1",
+        "resultValueId": "RV-PAT-A-1-1",
+        "validatedByTechnicianId": "S2-BIO-007",
+        "validatedAt": "2026-07-16T13:02:00Z",
+        "status": "final",
+        "interpretation": "Innenfor referanseomr\u00e5det.",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "Only ValidatedTest records with status = final are eligible for export to external systems."
+          }
+        ]
+      },
+      {
+        "id": "VT-PAT-A-1-2",
+        "resultValueId": "RV-PAT-A-1-2",
+        "validatedByTechnicianId": "S2-BIO-007",
+        "validatedAt": "2026-07-16T13:02:00Z",
+        "status": "final",
+        "interpretation": "Innenfor referanseomr\u00e5det.",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "Only ValidatedTest records with status = final are eligible for export to external systems."
+          }
+        ]
+      },
+      {
+        "id": "VT-PAT-B-1-1",
+        "resultValueId": "RV-PAT-B-1-1",
+        "validatedByTechnicianId": "S2-BIO-007",
+        "validatedAt": "2026-07-17T13:02:00Z",
+        "status": "entered-in-error",
+        "interpretation": "Analysator pr\u00f8veblanding \u2014 svar ugyldiggjort.",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "Only ValidatedTest records with status = final are eligible for export to external systems."
+          }
+        ]
+      },
+      {
+        "id": "VT-PAT-E-1-1",
+        "resultValueId": "RV-PAT-E-1-1",
+        "validatedByTechnicianId": "S2-BIO-007",
+        "validatedAt": "2026-07-14T13:02:00Z",
+        "status": "final",
+        "interpretation": "Innenfor referanseomr\u00e5det.",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "Only ValidatedTest records with status = final are eligible for export to external systems."
+          }
+        ]
+      },
+      {
+        "id": "VT-PAT-F-1-1",
+        "resultValueId": "RV-PAT-F-1-1",
+        "validatedByTechnicianId": "S2-BIO-007",
+        "validatedAt": "2026-07-10T13:02:00Z",
+        "status": "final",
+        "interpretation": "\u00d8vre normalgrense.",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "Only ValidatedTest records with status = final are eligible for export to external systems."
+          }
+        ]
+      },
+      {
+        "id": "VT-PAT-F-1-2",
+        "resultValueId": "RV-PAT-F-1-2",
+        "validatedByTechnicianId": "S2-BIO-007",
+        "validatedAt": "2026-07-10T13:02:00Z",
+        "status": "final",
+        "interpretation": "Innenfor referanseomr\u00e5det.",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "Only ValidatedTest records with status = final are eligible for export to external systems."
+          }
+        ]
+      },
+      {
+        "id": "VT-PAT-F-2-1",
+        "resultValueId": "RV-PAT-F-2-1",
+        "validatedByTechnicianId": "S2-BIO-007",
+        "validatedAt": "2026-07-18T13:02:00Z",
+        "status": "final",
+        "interpretation": "Innenfor referanseomr\u00e5det.",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "Only ValidatedTest records with status = final are eligible for export to external systems."
+          }
+        ]
+      },
+      {
+        "id": "VT-PAT-G-1-1",
+        "resultValueId": "RV-PAT-G-1-1",
+        "validatedByTechnicianId": "S2-BIO-007",
+        "validatedAt": "2026-07-12T13:02:00Z",
+        "status": "final",
+        "interpretation": "Lett forh\u00f8yet \u2014 gjentakelse om 6 uker.",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "Only ValidatedTest records with status = final are eligible for export to external systems."
+          }
+        ]
+      },
+      {
+        "id": "VT-PAT-H-1-1",
+        "resultValueId": "RV-PAT-H-1-1",
+        "validatedByTechnicianId": "S2-BIO-007",
+        "validatedAt": "2026-07-13T13:02:00Z",
+        "status": "final",
+        "interpretation": "Innenfor referanseomr\u00e5det.",
+        "_provenance": [
+          {
+            "artefact": "S2.requirements",
+            "role": "primary",
+            "excerpt": "Only ValidatedTest records with status = final are eligible for export to external systems."
+          }
+        ]
+      }
+    ]
+  }
+}

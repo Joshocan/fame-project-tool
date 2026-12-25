@@ -1,0 +1,157 @@
+# Core metamodel — structural side of the SystemModel.
+#
+# Scope: Component, Interface, DataConcept, Attribute, Relationship,
+# ConstraintRule, SourceArtefact.
+#
+# Excluded (out of scope for v1 running example):
+#   - Capability, Operation, BehaviouralElement (behavioural side)
+#
+# Directives attach the metamodel semantics to plain GraphQL type
+# declarations in per-system models (M1/M2/M3).
+
+# ============================================================
+# Metamodel directives (attach role to a GraphQL type/field)
+# ============================================================
+
+directive @systemModel(scope: String) on SCHEMA | OBJECT
+
+directive @component(kind: ComponentKind!) on OBJECT
+directive @interface_(kind: InterfaceKind!) on OBJECT
+directive @dataConcept(kind: ConceptKind!) on OBJECT
+directive @attribute(optional: Boolean = false, datatype: String) on FIELD_DEFINITION
+directive @relationship(kind: RelationKind!) on OBJECT | FIELD_DEFINITION
+directive @constraint(
+  kind: ConstraintKind!
+  expression: String!
+  formal: Boolean = false
+) repeatable on OBJECT | FIELD_DEFINITION
+
+# ============================================================
+# Enums
+# ============================================================
+
+# <<extensible>>
+enum ComponentKind {
+  system
+  service
+  module
+  externalActor
+  store
+}
+
+# <<extensible>>
+enum InterfaceKind {
+  rest
+  rpc
+  graphql
+  messaging
+  eventStream
+  fileExchange
+  ui
+}
+
+# <<extensible>>
+enum ConceptKind {
+  entity
+  valueObject
+  event
+  document
+  identifier
+}
+
+# <<closed>>
+enum RelationKind {
+  association
+  dependency
+  composition
+  specialization
+  dataflow
+}
+
+# <<closed>>
+enum ConstraintKind {
+  invariant
+  precondition
+  postcondition
+  cardinality
+  uniqueness
+}
+
+# <<extensible>>
+enum ArtefactKind {
+  apiDoc
+  schema
+  requirement
+  manual
+  workflowDoc
+  profile
+  log
+  integrationGuide
+}
+
+# <<closed>>
+# Role of a ProvenanceLink relative to the element it justifies.
+enum ProvenanceRole {
+  primary
+  corroborating
+  contradicting
+}
+
+# <<closed>>
+# Locator schemes for pointing INTO an artefact. Which kinds are valid
+# for a given artefact is constrained by ArtefactKind (see P2 in the
+# extraction prompt): pdf → page | heading | charOffset; yaml|json →
+# jsonPointer | lineRange | charOffset; xml → xpath | lineRange |
+# charOffset; markdown → heading | lineRange | charOffset; code|other
+# → lineRange | charOffset.
+enum LocatorKind {
+  page          # 1-indexed PDF page number
+  lineRange     # "<start>-<end>", 1-indexed inclusive
+  jsonPointer   # RFC 6901
+  xpath         # XPath 1.0
+  heading       # verbatim markdown/PDF heading text
+  charOffset    # "<start>-<end>", 0-indexed char range (fallback)
+}
+
+# ============================================================
+# SourceArtefact — the traceability target
+# ============================================================
+# In per-system models this type is not typically instantiated;
+# the artefacts_registry.yaml file provides the canonical list.
+# It is declared here so tooling can validate registry entries.
+
+type SourceArtefact {
+  id: ID!
+  uri: String!
+  kind: ArtefactKind!
+  excerpt: String
+}
+
+# ============================================================
+# Locator — where inside a SourceArtefact a ProvenanceLink points
+# ============================================================
+# Tagged-string design: `kind` selects the scheme, `value` carries
+# the payload as a string (page="12", lineRange="42-58", pointer=
+# "/paths/~1Patient/get", xpath="//Component[@id='lab']", heading=
+# "§2.1 Message flow", charOffset="1024-1180"). The syntactic
+# pattern for `value` is enforced by the JSON Schema (rule P3).
+
+type Locator {
+  kind: LocatorKind!
+  value: String!
+}
+
+# ============================================================
+# ProvenanceLink — one piece of evidence for a ModelElement
+# ============================================================
+# `artefact` MUST reference an id declared in the artefacts registry.
+# `locator` pins the evidence to a specific region of that artefact.
+# `excerpt` is a verbatim quote (≤ 200 chars) from that region;
+# rule P1 requires it to be a substring of the resolved region.
+
+type ProvenanceLink {
+  role: ProvenanceRole!
+  artefact: ID!
+  locator: Locator!
+  excerpt: String!
+}

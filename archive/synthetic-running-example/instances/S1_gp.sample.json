@@ -1,0 +1,790 @@
+{
+  "model": "M1",
+  "system": "S1_gp",
+  "instances": {
+    "Practitioner": [
+      {
+        "id": "S1-PRAC-014",
+        "familyName": "Solberg",
+        "hprNummer": "041237",
+        "role": "allmennlege",
+        "_provenance": [
+          {
+            "artefact": "S1.fhir_practitioner",
+            "role": "primary",
+            "excerpt": "HPR-nummer from Helsepersonellregisteret; required for all Practitioners in this system."
+          }
+        ]
+      },
+      {
+        "id": "S1-PRAC-021",
+        "familyName": "Meyer",
+        "hprNummer": "052041",
+        "role": "sykepleier",
+        "_provenance": [
+          {
+            "artefact": "S1.fhir_practitioner",
+            "role": "primary",
+            "excerpt": "HPR-nummer from Helsepersonellregisteret; required for all Practitioners in this system."
+          }
+        ]
+      }
+    ],
+    "Patient": [
+      {
+        "id": "S1-PAT-A",
+        "familyName": "Nordmann",
+        "givenName": "Ola",
+        "dateOfBirth": "1974-11-03",
+        "fodselsnummer": "03117440159",
+        "address": "Storgata 12, 0184 Oslo",
+        "_provenance": [
+          {
+            "artefact": "S1.api_openapi",
+            "role": "primary",
+            "excerpt": "Patient: required [id, familyName, givenName, dateOfBirth, fodselsnummer]"
+          },
+          {
+            "artefact": "S1.patient_intake_form",
+            "role": "corroborating",
+            "excerpt": "F\u00f8dselsnummer 11 digits from Folkeregisteret, Mod-11 validated."
+          }
+        ]
+      },
+      {
+        "id": "S1-PAT-B",
+        "familyName": "Hansen",
+        "givenName": "Kari",
+        "dateOfBirth": "1962-08-30",
+        "fodselsnummer": "30086240005",
+        "address": "Ashehaugveien 34, 5006 Bergen",
+        "_provenance": [
+          {
+            "artefact": "S1.api_openapi",
+            "role": "primary",
+            "excerpt": "Patient: required [id, familyName, givenName, dateOfBirth, fodselsnummer]"
+          },
+          {
+            "artefact": "S1.patient_intake_form",
+            "role": "corroborating",
+            "excerpt": "F\u00f8dselsnummer 11 digits from Folkeregisteret, Mod-11 validated."
+          }
+        ]
+      },
+      {
+        "id": "S1-PAT-D",
+        "familyName": "Ahmed",
+        "givenName": "Yusuf",
+        "dateOfBirth": "1955-03-22",
+        "fodselsnummer": "22035540168",
+        "address": "Kirkegata 88, 4006 Stavanger",
+        "_provenance": [
+          {
+            "artefact": "S1.api_openapi",
+            "role": "primary",
+            "excerpt": "Patient: required [id, familyName, givenName, dateOfBirth, fodselsnummer]"
+          },
+          {
+            "artefact": "S1.patient_intake_form",
+            "role": "corroborating",
+            "excerpt": "F\u00f8dselsnummer 11 digits from Folkeregisteret, Mod-11 validated."
+          }
+        ]
+      },
+      {
+        "id": "S1-PAT-E",
+        "familyName": "Larsen",
+        "givenName": "Nora",
+        "dateOfBirth": "1991-02-14",
+        "fodselsnummer": "14029140023",
+        "address": "Domkirkeplassen 17, 4611 Kristiansand",
+        "_provenance": [
+          {
+            "artefact": "S1.api_openapi",
+            "role": "primary",
+            "excerpt": "Patient: required [id, familyName, givenName, dateOfBirth, fodselsnummer]"
+          },
+          {
+            "artefact": "S1.patient_intake_form",
+            "role": "corroborating",
+            "excerpt": "F\u00f8dselsnummer 11 digits from Folkeregisteret, Mod-11 validated."
+          }
+        ]
+      },
+      {
+        "id": "S1-PAT-F",
+        "familyName": "Solheim",
+        "givenName": "Anders",
+        "dateOfBirth": "1980-06-15",
+        "fodselsnummer": "15068040164",
+        "address": "Hillev\u00e5gsveien 3, 4016 Stavanger",
+        "_provenance": [
+          {
+            "artefact": "S1.api_openapi",
+            "role": "primary",
+            "excerpt": "Patient: required [id, familyName, givenName, dateOfBirth, fodselsnummer]"
+          },
+          {
+            "artefact": "S1.patient_intake_form",
+            "role": "corroborating",
+            "excerpt": "F\u00f8dselsnummer 11 digits from Folkeregisteret, Mod-11 validated."
+          }
+        ]
+      },
+      {
+        "id": "S1-PAT-G",
+        "familyName": "El-Sayed",
+        "givenName": "Fatima",
+        "dateOfBirth": "1972-03-27",
+        "fodselsnummer": "27037240066",
+        "address": "Bj\u00f8rnsons gate 9, 0473 Oslo",
+        "_provenance": [
+          {
+            "artefact": "S1.api_openapi",
+            "role": "primary",
+            "excerpt": "Patient: required [id, familyName, givenName, dateOfBirth, fodselsnummer]"
+          },
+          {
+            "artefact": "S1.patient_intake_form",
+            "role": "corroborating",
+            "excerpt": "F\u00f8dselsnummer 11 digits from Folkeregisteret, Mod-11 validated."
+          }
+        ]
+      },
+      {
+        "id": "S1-PAT-H",
+        "familyName": "Bj\u00f8rk",
+        "givenName": "Signe",
+        "dateOfBirth": "1985-12-04",
+        "fodselsnummer": "04128540046",
+        "address": "Gr\u00f8nlandsleiret 22, 0190 Oslo",
+        "_provenance": [
+          {
+            "artefact": "S1.api_openapi",
+            "role": "primary",
+            "excerpt": "Patient: required [id, familyName, givenName, dateOfBirth, fodselsnummer]"
+          },
+          {
+            "artefact": "S1.patient_intake_form",
+            "role": "corroborating",
+            "excerpt": "F\u00f8dselsnummer 11 digits from Folkeregisteret, Mod-11 validated."
+          }
+        ]
+      }
+    ],
+    "Appointment": [
+      {
+        "id": "S1-APT-PAT-A-1",
+        "patientId": "S1-PAT-A",
+        "practitionerId": "S1-PRAC-014",
+        "scheduledFor": "2026-07-16T09:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "An Appointment is created with patientId, practitionerId, and scheduledFor."
+          }
+        ]
+      },
+      {
+        "id": "S1-APT-PAT-B-1",
+        "patientId": "S1-PAT-B",
+        "practitionerId": "S1-PRAC-021",
+        "scheduledFor": "2026-07-17T09:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "An Appointment is created with patientId, practitionerId, and scheduledFor."
+          }
+        ]
+      },
+      {
+        "id": "S1-APT-PAT-D-1",
+        "patientId": "S1-PAT-D",
+        "practitionerId": "S1-PRAC-014",
+        "scheduledFor": "2026-07-18T09:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "An Appointment is created with patientId, practitionerId, and scheduledFor."
+          }
+        ]
+      },
+      {
+        "id": "S1-APT-PAT-E-1",
+        "patientId": "S1-PAT-E",
+        "practitionerId": "S1-PRAC-014",
+        "scheduledFor": "2026-07-14T09:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "An Appointment is created with patientId, practitionerId, and scheduledFor."
+          }
+        ]
+      },
+      {
+        "id": "S1-APT-PAT-F-1",
+        "patientId": "S1-PAT-F",
+        "practitionerId": "S1-PRAC-014",
+        "scheduledFor": "2026-07-10T09:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "An Appointment is created with patientId, practitionerId, and scheduledFor."
+          }
+        ]
+      },
+      {
+        "id": "S1-APT-PAT-F-2",
+        "patientId": "S1-PAT-F",
+        "practitionerId": "S1-PRAC-014",
+        "scheduledFor": "2026-07-18T09:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "An Appointment is created with patientId, practitionerId, and scheduledFor."
+          }
+        ]
+      },
+      {
+        "id": "S1-APT-PAT-G-1",
+        "patientId": "S1-PAT-G",
+        "practitionerId": "S1-PRAC-021",
+        "scheduledFor": "2026-07-12T09:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "An Appointment is created with patientId, practitionerId, and scheduledFor."
+          }
+        ]
+      },
+      {
+        "id": "S1-APT-PAT-H-1",
+        "patientId": "S1-PAT-H",
+        "practitionerId": "S1-PRAC-014",
+        "scheduledFor": "2026-07-13T09:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "An Appointment is created with patientId, practitionerId, and scheduledFor."
+          }
+        ]
+      }
+    ],
+    "Encounter": [
+      {
+        "id": "S1-ENC-PAT-A-1",
+        "patientId": "S1-PAT-A",
+        "practitionerId": "S1-PRAC-014",
+        "appointmentId": "S1-APT-PAT-A-1",
+        "startedAt": "2026-07-16T09:02:00Z",
+        "endedAt": "2026-07-16T09:24:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The Practitioner clicks 'Start konsultasjon', which creates an Encounter linked to the originating Appointment"
+          }
+        ]
+      },
+      {
+        "id": "S1-ENC-PAT-B-1",
+        "patientId": "S1-PAT-B",
+        "practitionerId": "S1-PRAC-021",
+        "appointmentId": "S1-APT-PAT-B-1",
+        "startedAt": "2026-07-17T09:02:00Z",
+        "endedAt": "2026-07-17T09:24:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The Practitioner clicks 'Start konsultasjon', which creates an Encounter linked to the originating Appointment"
+          }
+        ]
+      },
+      {
+        "id": "S1-ENC-PAT-D-1",
+        "patientId": "S1-PAT-D",
+        "practitionerId": "S1-PRAC-014",
+        "appointmentId": "S1-APT-PAT-D-1",
+        "startedAt": "2026-07-18T09:02:00Z",
+        "endedAt": "2026-07-18T09:24:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The Practitioner clicks 'Start konsultasjon', which creates an Encounter linked to the originating Appointment"
+          }
+        ]
+      },
+      {
+        "id": "S1-ENC-PAT-E-1",
+        "patientId": "S1-PAT-E",
+        "practitionerId": "S1-PRAC-014",
+        "appointmentId": "S1-APT-PAT-E-1",
+        "startedAt": "2026-07-14T09:02:00Z",
+        "endedAt": "2026-07-14T09:24:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The Practitioner clicks 'Start konsultasjon', which creates an Encounter linked to the originating Appointment"
+          }
+        ]
+      },
+      {
+        "id": "S1-ENC-PAT-F-1",
+        "patientId": "S1-PAT-F",
+        "practitionerId": "S1-PRAC-014",
+        "appointmentId": "S1-APT-PAT-F-1",
+        "startedAt": "2026-07-10T09:02:00Z",
+        "endedAt": "2026-07-10T09:24:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The Practitioner clicks 'Start konsultasjon', which creates an Encounter linked to the originating Appointment"
+          }
+        ]
+      },
+      {
+        "id": "S1-ENC-PAT-F-2",
+        "patientId": "S1-PAT-F",
+        "practitionerId": "S1-PRAC-014",
+        "appointmentId": "S1-APT-PAT-F-2",
+        "startedAt": "2026-07-18T09:02:00Z",
+        "endedAt": "2026-07-18T09:24:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The Practitioner clicks 'Start konsultasjon', which creates an Encounter linked to the originating Appointment"
+          }
+        ]
+      },
+      {
+        "id": "S1-ENC-PAT-G-1",
+        "patientId": "S1-PAT-G",
+        "practitionerId": "S1-PRAC-021",
+        "appointmentId": "S1-APT-PAT-G-1",
+        "startedAt": "2026-07-12T09:02:00Z",
+        "endedAt": "2026-07-12T09:24:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The Practitioner clicks 'Start konsultasjon', which creates an Encounter linked to the originating Appointment"
+          }
+        ]
+      },
+      {
+        "id": "S1-ENC-PAT-H-1",
+        "patientId": "S1-PAT-H",
+        "practitionerId": "S1-PRAC-014",
+        "appointmentId": "S1-APT-PAT-H-1",
+        "startedAt": "2026-07-13T09:02:00Z",
+        "endedAt": "2026-07-13T09:24:00Z",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The Practitioner clicks 'Start konsultasjon', which creates an Encounter linked to the originating Appointment"
+          }
+        ]
+      }
+    ],
+    "Symptom": [
+      {
+        "id": "S1-SYM-PAT-A-1",
+        "encounterId": "S1-ENC-PAT-A-1",
+        "patientId": "S1-PAT-A",
+        "code": null,
+        "description": "Fatigue and mild dizziness reported over the past two weeks.",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "Journal notes, observations, and any prescriptions are captured in a separate clinical-notes subsystem"
+          }
+        ]
+      },
+      {
+        "id": "S1-SYM-PAT-B-1",
+        "encounterId": "S1-ENC-PAT-B-1",
+        "patientId": "S1-PAT-B",
+        "code": null,
+        "description": "Polydipsia and unexplained weight loss.",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "Journal notes, observations, and any prescriptions are captured in a separate clinical-notes subsystem"
+          }
+        ]
+      },
+      {
+        "id": "S1-SYM-PAT-D-1",
+        "encounterId": "S1-ENC-PAT-D-1",
+        "patientId": "S1-PAT-D",
+        "code": null,
+        "description": "Recurrent throat infections \u2014 patient declined bloodwork.",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "Journal notes, observations, and any prescriptions are captured in a separate clinical-notes subsystem"
+          }
+        ]
+      },
+      {
+        "id": "S1-SYM-PAT-E-1",
+        "encounterId": "S1-ENC-PAT-E-1",
+        "patientId": "S1-PAT-E",
+        "code": null,
+        "description": "Pre-employment health check \u2014 no active symptoms.",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "Journal notes, observations, and any prescriptions are captured in a separate clinical-notes subsystem"
+          }
+        ]
+      },
+      {
+        "id": "S1-SYM-PAT-F-1",
+        "encounterId": "S1-ENC-PAT-F-1",
+        "patientId": "S1-PAT-F",
+        "code": null,
+        "description": "Family history of type 2 diabetes; routine annual monitoring.",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "Journal notes, observations, and any prescriptions are captured in a separate clinical-notes subsystem"
+          }
+        ]
+      },
+      {
+        "id": "S1-SYM-PAT-F-2",
+        "encounterId": "S1-ENC-PAT-F-2",
+        "patientId": "S1-PAT-F",
+        "code": null,
+        "description": "Follow-up on previously elevated white cell count.",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "Journal notes, observations, and any prescriptions are captured in a separate clinical-notes subsystem"
+          }
+        ]
+      },
+      {
+        "id": "S1-SYM-PAT-G-1",
+        "encounterId": "S1-ENC-PAT-G-1",
+        "patientId": "S1-PAT-G",
+        "code": null,
+        "description": "Reduced urine output over several days.",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "Journal notes, observations, and any prescriptions are captured in a separate clinical-notes subsystem"
+          }
+        ]
+      },
+      {
+        "id": "S1-SYM-PAT-H-1",
+        "encounterId": "S1-ENC-PAT-H-1",
+        "patientId": "S1-PAT-H",
+        "code": null,
+        "description": "Annual review \u2014 no active symptoms.",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "Journal notes, observations, and any prescriptions are captured in a separate clinical-notes subsystem"
+          }
+        ]
+      }
+    ],
+    "LabRequest": [
+      {
+        "id": "S1-LR-PAT-A-1",
+        "encounterId": "S1-ENC-PAT-A-1",
+        "patientId": "S1-PAT-A",
+        "requestedBy": "S1-PRAC-014",
+        "requestedAt": "2026-07-16T09:20:00Z",
+        "clinicalContext": "Rutine-blodpr\u00f8ver: FBC og nyrefunksjon.",
+        "externalRef": "S1-LR-PAT-A-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral."
+          }
+        ]
+      },
+      {
+        "id": "S1-LR-PAT-B-1",
+        "encounterId": "S1-ENC-PAT-B-1",
+        "patientId": "S1-PAT-B",
+        "requestedBy": "S1-PRAC-021",
+        "requestedAt": "2026-07-17T09:20:00Z",
+        "clinicalContext": "Fastende glukose-kontroll.",
+        "externalRef": "S1-LR-PAT-B-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral."
+          }
+        ]
+      },
+      {
+        "id": "S1-LR-PAT-D-1",
+        "encounterId": "S1-ENC-PAT-D-1",
+        "patientId": "S1-PAT-D",
+        "requestedBy": "S1-PRAC-014",
+        "requestedAt": "2026-07-18T09:20:00Z",
+        "clinicalContext": "Hemoglobin \u2014 kansellert etter at pasienten avstod fra pr\u00f8vetaking.",
+        "externalRef": null,
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral."
+          }
+        ]
+      },
+      {
+        "id": "S1-LR-PAT-E-1",
+        "encounterId": "S1-ENC-PAT-E-1",
+        "patientId": "S1-PAT-E",
+        "requestedBy": "S1-PRAC-014",
+        "requestedAt": "2026-07-14T09:20:00Z",
+        "clinicalContext": "Baseline hemoglobin.",
+        "externalRef": "S1-LR-PAT-E-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral."
+          }
+        ]
+      },
+      {
+        "id": "S1-LR-PAT-F-1",
+        "encounterId": "S1-ENC-PAT-F-1",
+        "patientId": "S1-PAT-F",
+        "requestedBy": "S1-PRAC-014",
+        "requestedAt": "2026-07-10T09:20:00Z",
+        "clinicalContext": "Etter-ferie-kontroll: glukose + kreatinin.",
+        "externalRef": "S1-LR-PAT-F-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral."
+          }
+        ]
+      },
+      {
+        "id": "S1-LR-PAT-F-2",
+        "encounterId": "S1-ENC-PAT-F-2",
+        "patientId": "S1-PAT-F",
+        "requestedBy": "S1-PRAC-014",
+        "requestedAt": "2026-07-18T09:20:00Z",
+        "clinicalContext": "Gjentatt WBC etter hematologisk anbefaling.",
+        "externalRef": "S1-LR-PAT-F-2",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral."
+          }
+        ]
+      },
+      {
+        "id": "S1-LR-PAT-G-1",
+        "encounterId": "S1-ENC-PAT-G-1",
+        "patientId": "S1-PAT-G",
+        "requestedBy": "S1-PRAC-021",
+        "requestedAt": "2026-07-12T09:20:00Z",
+        "clinicalContext": "Nyrefunksjonskontroll.",
+        "externalRef": "S1-LR-PAT-G-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral."
+          }
+        ]
+      },
+      {
+        "id": "S1-LR-PAT-H-1",
+        "encounterId": "S1-ENC-PAT-H-1",
+        "patientId": "S1-PAT-H",
+        "requestedBy": "S1-PRAC-014",
+        "requestedAt": "2026-07-13T09:20:00Z",
+        "clinicalContext": "\u00c5rlig helsekontroll.",
+        "externalRef": "S1-LR-PAT-H-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral."
+          }
+        ]
+      }
+    ],
+    "RequestedTest": [
+      {
+        "id": "S1-RT-PAT-A-1-1",
+        "labRequestId": "S1-LR-PAT-A-1",
+        "testCode": "718-7",
+        "display": "Hemoglobin [Mass/volume] in Blood",
+        "justifiedBySymptomId": "S1-SYM-PAT-A-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral"
+          }
+        ]
+      },
+      {
+        "id": "S1-RT-PAT-A-1-2",
+        "labRequestId": "S1-LR-PAT-A-1",
+        "testCode": "2160-0",
+        "display": "Creatinine [Mass/volume] in Serum or Plasma",
+        "justifiedBySymptomId": "S1-SYM-PAT-A-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral"
+          }
+        ]
+      },
+      {
+        "id": "S1-RT-PAT-B-1-1",
+        "labRequestId": "S1-LR-PAT-B-1",
+        "testCode": "2345-7",
+        "display": "Glucose [Mass/volume] in Serum or Plasma",
+        "justifiedBySymptomId": "S1-SYM-PAT-B-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral"
+          }
+        ]
+      },
+      {
+        "id": "S1-RT-PAT-D-1-1",
+        "labRequestId": "S1-LR-PAT-D-1",
+        "testCode": "6690-2",
+        "display": "Leukocytes [#/volume] in Blood by Automated count",
+        "justifiedBySymptomId": "S1-SYM-PAT-D-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral"
+          }
+        ]
+      },
+      {
+        "id": "S1-RT-PAT-E-1-1",
+        "labRequestId": "S1-LR-PAT-E-1",
+        "testCode": "718-7",
+        "display": "Hemoglobin [Mass/volume] in Blood",
+        "justifiedBySymptomId": "S1-SYM-PAT-E-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral"
+          }
+        ]
+      },
+      {
+        "id": "S1-RT-PAT-F-1-1",
+        "labRequestId": "S1-LR-PAT-F-1",
+        "testCode": "2345-7",
+        "display": "Glucose [Mass/volume] in Serum or Plasma",
+        "justifiedBySymptomId": "S1-SYM-PAT-F-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral"
+          }
+        ]
+      },
+      {
+        "id": "S1-RT-PAT-F-1-2",
+        "labRequestId": "S1-LR-PAT-F-1",
+        "testCode": "2160-0",
+        "display": "Creatinine [Mass/volume] in Serum or Plasma",
+        "justifiedBySymptomId": "S1-SYM-PAT-F-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral"
+          }
+        ]
+      },
+      {
+        "id": "S1-RT-PAT-F-2-1",
+        "labRequestId": "S1-LR-PAT-F-2",
+        "testCode": "6690-2",
+        "display": "Leukocytes [#/volume] in Blood by Automated count",
+        "justifiedBySymptomId": "S1-SYM-PAT-F-2",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral"
+          }
+        ]
+      },
+      {
+        "id": "S1-RT-PAT-G-1-1",
+        "labRequestId": "S1-LR-PAT-G-1",
+        "testCode": "2160-0",
+        "display": "Creatinine [Mass/volume] in Serum or Plasma",
+        "justifiedBySymptomId": "S1-SYM-PAT-G-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral"
+          }
+        ]
+      },
+      {
+        "id": "S1-RT-PAT-H-1-1",
+        "labRequestId": "S1-LR-PAT-H-1",
+        "testCode": "2345-7",
+        "display": "Glucose [Mass/volume] in Serum or Plasma",
+        "justifiedBySymptomId": "S1-SYM-PAT-H-1",
+        "_provenance": [
+          {
+            "artefact": "S1.workflow_appointment",
+            "role": "primary",
+            "excerpt": "The practice treats the LabRequest as a single opaque referral"
+          }
+        ]
+      }
+    ]
+  }
+}

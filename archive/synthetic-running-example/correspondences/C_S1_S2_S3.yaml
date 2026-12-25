@@ -1,0 +1,226 @@
+# Ground-truth CorrespondenceModel instance for the running example.
+#
+# Conforms to metamodel/correspondence.graphql. Every Correspondence
+# is itself a ModelElement and therefore carries provenance
+# (justifiedBy) linking back to entries in artefacts_registry.yaml.
+#
+# Norwegian context: patient identity via fødselsnummer
+# (Folkeregisteret, OID urn:oid:2.16.578.1.12.4.1.4.1);
+# practitioner identity via HPR-nummer (Helsepersonellregisteret,
+# OID urn:oid:2.16.578.1.12.4.1.4.4).
+
+id: C_S1_S2_S3
+scope: "Norwegian healthcare interoperability — Fastlegekontor, Sykehuslaboratorium, Sykehusjournal"
+
+participating:
+  - ref: M1
+    alias: S1
+    uri: systems/S1_gp/model/M1.graphql
+  - ref: M2
+    alias: S2
+    uri: systems/S2_lab/model/M2.graphql
+  - ref: M3
+    alias: S3
+    uri: systems/S3_ehr/model/M3.graphql
+
+correspondences:
+
+  # ============================================================
+  # C1 — S1.Practitioner MISMATCH S3.Kliniker
+  # ============================================================
+  - id: C1
+    name: "Practitioner vs Kliniker"
+    description: |
+      S1's `Practitioner` is restricted to HPR-registered clinical
+      staff (allmennleger, sykepleiere, spesialister). S3's
+      `Kliniker` is a broader concept covering anyone authorised to
+      enter into the record, including administrative staff
+      (helsesekretærer). The names overlap but the semantics do not
+      match; observations authored by S3 non-clinical klinikere
+      cannot be attributed to any S1 Practitioner.
+    kind: mismatch
+    directed: false
+    confidence: 1.0
+    status: trusted
+    ends:
+      - elementRef: Practitioner
+        inModel: S1
+      - elementRef: Kliniker
+        inModel: S3
+    justifiedBy:
+      - artefact: S1.requirements
+        role: primary
+        excerpt: "In this system, a Practitioner denotes a clinician with an HPR-registered role (allmennlege, sykepleier, spesialist). Administrative staff (helsesekretær, merkantile ansatte) are not modelled as practitioners."
+      - artefact: S3.record_data_model
+        role: primary
+        excerpt: "Anyone with permission to enter into the record is modelled as a Kliniker. This includes HPR-registered clinical staff (allmennleger, sykepleiere, overleger) as well as administrative staff (helsesekretærer)."
+      - artefact: INT.practitioner_vs_kliniker_note
+        role: corroborating
+        excerpt: "Same word, different scope: S1 requires HPR-nummer for Practitioner; S3 admits helsesekretær as Kliniker without HPR-nummer."
+
+  # ============================================================
+  # C2 — S1.LabRequest REFINED BY (S2.TestOrder, S2.Specimen)
+  # ============================================================
+  - id: C2
+    name: "LabRequest (rekvisisjon) refined into TestOrder + Specimen"
+    description: |
+      S1 treats a lab request (rekvisisjon) as a single opaque
+      referral (a `LabRequest`). Inside the sykehuslaboratorium
+      (S2), this is decomposed into one or more `TestOrder` records
+      (one per requested analysis) plus a `Specimen` (prøve) record
+      for each collected sample. The S2 view is a refinement of the
+      S1 concept.
+    kind: refinement
+    directed: true
+    confidence: 1.0
+    status: trusted
+    ends:
+      - elementRef: LabRequest
+        inModel: S1
+        role: abstracted
+      - elementRef: TestOrder
+        inModel: S2
+        role: refined
+      - elementRef: Specimen
+        inModel: S2
+        role: refined
+    conditionedBy:
+      - id: C2.link
+        expression: "S2.TestOrder.externalOrderId == S1.LabRequest.externalRef"
+        formal: true
+        mustHold: true
+    justifiedBy:
+      - artefact: S1.workflow_appointment
+        role: primary
+        excerpt: "The practice treats the LabRequest as a single opaque referral. It carries a clinical-context free-text field but does NOT enumerate individual analyses or specimen collection instructions. That decomposition is done in the laboratory system."
+      - artefact: S2.data_dictionary
+        role: primary
+        excerpt: "TestOrder - Internal record representing exactly one analysis to be performed. If an external order requests three analyses, three TestOrder records are created."
+      - artefact: S2.requirements
+        role: corroborating
+        excerpt: "External systems (e.g. the fastlegekontor) frequently treat a single rekvisisjon as one opaque item; internally, that one request maps to one-or-more TestOrders + Specimens + TestResults + ValidatedTests."
+
+  # ============================================================
+  # C3 — S1.RequestedTest EQUIVALENCE S2.LaboratoryTest
+  # ============================================================
+  - id: C3
+    name: "RequestedTest equivalent to LaboratoryTest"
+    description: |
+      A `RequestedTest` inside an S1 LabRequest names an analysis
+      the clinician wants done (by LOINC code). On the S2 side, the
+      lab realises this as a `LaboratoryTest` — the analytical
+      procedure run on a Specimen. The two concepts are
+      semantically equivalent under matching test code + shared
+      external order id.
+    kind: equivalence
+    directed: false
+    confidence: 0.95
+    status: trusted
+    ends:
+      - elementRef: RequestedTest
+        inModel: S1
+      - elementRef: LaboratoryTest
+        inModel: S2
+    conditionedBy:
+      - id: C3.sameCode
+        expression: "S1.RequestedTest.testCode == S2.LaboratoryTest.testCode"
+        formal: true
+        mustHold: true
+      - id: C3.sameOrder
+        expression: "S2.LaboratoryTest.testOrder.externalOrderId == S1.RequestedTest.labRequest.externalRef"
+        formal: true
+        mustHold: true
+    justifiedBy:
+      - artefact: S2.data_dictionary
+        role: primary
+        excerpt: "TestOrder - Internal record representing exactly one analysis to be performed. If an external order requests three analyses, three TestOrder records are created."
+      - artefact: S1.requirements
+        role: corroborating
+        excerpt: "The practice does not decide which specific analyses are performed or how specimens (prøver) are collected. That is the responsibility of the receiving laboratory system."
+
+  # ============================================================
+  # C4 — 3-way EQUIVALENCE: S1.Patient ≡ S2.SubjectOfCare ≡ S3.PatientRecord
+  # ============================================================
+  # Replaces the earlier 2-way Patient ≡ Patient correspondence and
+  # extends it across all three systems, matching the diagram's
+  # "SubjectOfCare = PatientRecord = Patient" three-way equivalence.
+  - id: C4
+    name: "Patient identity across all three systems"
+    description: |
+      The same physical person is represented as `Patient` at the
+      fastlegekontor (S1), as `SubjectOfCare` at the
+      sykehuslaboratorium (S2), and as `PatientRecord` at the
+      sykehusjournal (S3). All three sides use fødselsnummer under
+      Folkeregisteret as the primary identifier, so records for a
+      given fødselsnummer are semantically equivalent — subject to
+      the same-authority and Mod-11 conditions.
+    kind: equivalence
+    directed: false
+    confidence: 0.95
+    status: trusted
+    ends:
+      - elementRef: Patient
+        inModel: S1
+      - elementRef: SubjectOfCare
+        inModel: S2
+      - elementRef: PatientRecord
+        inModel: S3
+    conditionedBy:
+      - id: C4.sameAuthority
+        expression: "S1.Patient.fodselsnummer.system == S2.SubjectOfCare.fodselsnummer.system == S3.PatientRecord.fodselsnummer.system == 'urn:oid:2.16.578.1.12.4.1.4.1'"
+        formal: true
+        mustHold: true
+      - id: C4.checksumValid
+        expression: "dobbelt_mod_11(fodselsnummer) == valid"
+        formal: true
+        mustHold: true
+    justifiedBy:
+      - artefact: S3.identifier_scheme_notes
+        role: primary
+        excerpt: "The fastlegekontor and the hospital sykehusjournal both use fødselsnummer as the primary patient identifier under the same authority (Folkeregisteret). Their Patient records for a given fødselsnummer can therefore be treated as equivalent for the purposes of interoperability."
+      - artefact: INT.patient_identity_reconciliation
+        role: corroborating
+        excerpt: "Confirmed same OID (`urn:oid:2.16.578.1.12.4.1.4.1`) on both sides; Mod-11 valid across sampled records; no diverging identifier authorities in scope."
+      - artefact: S2.hl7_message_spec
+        role: corroborating
+        excerpt: "PID-3 - external patient identifier (typically fødselsnummer from Folkeregisteret, OID: urn:oid:2.16.578.1.12.4.1.4.1)."
+
+  # ============================================================
+  # C5 — S2.ValidatedTest EQUIVALENCE S3.Observation
+  # ============================================================
+  - id: C5
+    name: "ValidatedTest (svar) equivalent to Observation (final)"
+    description: |
+      A `ValidatedTest` (svar) in the sykehuslaboratorium with
+      `status = final` is exported to the hospital sykehusjournal
+      as an `Observation`. The two are semantically equivalent
+      under that status condition. Non-final ValidatedTest records
+      are never exported and therefore have no counterpart in S3.
+    kind: equivalence
+    directed: false
+    confidence: 0.98
+    status: trusted
+    ends:
+      - elementRef: ValidatedTest
+        inModel: S2
+      - elementRef: Observation
+        inModel: S3
+    conditionedBy:
+      - id: C5.finalOnly
+        expression: "S2.ValidatedTest.status == 'final'"
+        formal: true
+        mustHold: true
+      - id: C5.codeAndSubjectMatch
+        expression: "S2.ValidatedTest.testResult.testOrder.testCode == S3.Observation.code AND S2.ValidatedTest.patient.fodselsnummer == S3.Observation.patient.fodselsnummer"
+        formal: true
+        mustHold: true
+    justifiedBy:
+      - artefact: S2.requirements
+        role: primary
+        excerpt: "Only ValidatedTest records with status = final are eligible for export to external systems."
+      - artefact: S3.requirements_reporting
+        role: primary
+        excerpt: "The sykehusjournal SHALL ingest laboratory observations arriving via HL7 ORU^R01 messages over Norsk Helsenett or via the laboratory REST API. Each incoming validated test (svar) SHALL be stored as one Observation with status = final."
+      - artefact: S2.data_dictionary
+        role: corroborating
+        excerpt: "Observation (S3) - ValidatedTest (status=final)"

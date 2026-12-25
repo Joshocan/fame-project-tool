@@ -1,0 +1,89 @@
+# Correspondence metamodel.
+#
+# Cross-model overlay that relates elements across two or more system
+# models (M1, M2, M3, ...). Instantiated as YAML in
+# correspondences/*.yaml — this GraphQL file exists so the YAML
+# structure is machine-checkable and so pipeline output can be
+# compared type-for-type against the ground truth.
+#
+# A Correspondence is itself a ModelElement (carries id, name,
+# description, confidence, status, provenance) — the same
+# @justifiedBy / @confidence / @status directives from
+# directives.graphql apply to Correspondence instances.
+
+# ============================================================
+# Enums
+# ============================================================
+
+# <<closed>>
+enum CorrespondenceKind {
+  equivalence     # semantically the same concept in both models
+  refinement      # one side is a more detailed decomposition of the other
+  overlap         # partial semantic intersection, neither refines the other
+  mismatch        # named similarly but semantically distinct
+  dependency      # one element requires the other to be present
+  generalization  # one side abstracts the other
+}
+
+# <<closed>>
+enum EndRole {
+  abstracted      # abstract side of a refinement
+  refined         # detailed side of a refinement
+  required        # dependency source (needs the other)
+  dependent       # dependency target (is needed)
+  base            # generalization base
+  extending       # generalization specialization
+}
+
+# ============================================================
+# Types
+# ============================================================
+
+type CorrespondenceModel {
+  id: ID!
+  scope: String
+  participating: [ParticipatingModel!]!   # relates 2..*
+  correspondences: [Correspondence!]!
+}
+
+type ParticipatingModel {
+  ref: ID!                # id of a system model (M1, M2, M3, ...)
+  alias: String           # short local alias used in ends[].inModel
+  uri: String             # optional file URI to the model
+}
+
+type Correspondence {
+  id: ID!
+  name: String
+  description: String
+  kind: CorrespondenceKind!
+  directed: Boolean!
+  ends: [CorrespondenceEnd!]!            # 2..*
+  conditionedBy: [CompatibilityCondition!]
+  # Trust attributes (mirror ModelElement)
+  confidence: Float
+  status: TrustStatus
+  # Provenance (justifiedBy in the metamodel)
+  justifiedBy: [ProvenanceRef!]
+}
+
+type CorrespondenceEnd {
+  elementRef: ID!         # target element id in the participating model
+  inModel: String!        # alias of the ParticipatingModel
+  role: EndRole
+}
+
+type CompatibilityCondition {
+  id: ID!
+  expression: String!     # human-readable or formal expression
+  formal: Boolean         # true if expression is machine-checkable
+  mustHold: Boolean!      # if true, correspondence is only valid when expression holds
+}
+
+# Lightweight reference to a SourceArtefact + excerpt.
+# In YAML instances this appears inline under `justifiedBy:`.
+type ProvenanceRef {
+  artefact: ID!
+  role: ProvenanceRole!
+  excerpt: String!
+}

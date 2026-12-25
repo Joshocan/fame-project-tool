@@ -1,0 +1,71 @@
+# Public GraphQL API for the hospital sykehusjournal (DIPS-style EHR).
+# Read-only surface used by clinician workstations, Helsenorge.no
+# portal, and integrating systems.
+
+schema { query: Query }
+
+type Query {
+  patient(fodselsnummer: String!): Patient
+  encounter(id: ID!): Encounter
+  kliniker(id: ID!): Kliniker
+  observationsForPatient(fodselsnummer: String!): [Observation!]!
+  diagnosticReport(id: ID!): DiagnosticReport
+}
+
+type Patient {
+  id: ID!
+  fodselsnummer: String
+  familyName: String!
+  givenName: String!
+  dateOfBirth: String!
+  hospitalMrn: String       # PAS-id / journalnummer
+}
+
+# Note the deliberate broad naming here. In this sykehusjournal,
+# "Kliniker" covers anyone authorised to enter into the record — that
+# includes administrative staff (helsesekretær), not just
+# HPR-registered clinical staff. This is intentional and is a known
+# point of semantic disagreement with the fastlegekontor's
+# `Practitioner`.
+type Kliniker {
+  id: ID!
+  familyName: String!
+  role: String!         # e.g. "sykepleier", "overlege", "helsesekretær", "allmennlege"
+  hprNummer: String     # optional — only HPR-registered clinical staff have one
+}
+
+type Encounter {
+  id: ID!
+  patientId: ID!
+  klinikerId: ID!
+  startedAt: String!
+  endedAt: String
+}
+
+type Observation {
+  id: ID!
+  patientId: ID!
+  # externalOrderId carries through the placer id (e.g. the
+  # fastlegekontor's rekvisisjon id) so results (svar) can be
+  # reconciled back to the requesting system.
+  externalOrderId: String!
+  code: String!         # LOINC
+  valueNumeric: Float
+  valueString: String
+  unit: String
+  status: String!       # "final" | "amended" | "corrected"
+  observedAt: String!
+}
+
+type DiagnosticReport {
+  id: ID!
+  patientId: ID!
+  klinikerId: ID!
+  status: String!
+  # A report aggregates one or more Observations. Observations are
+  # created independently by the lab; the report layer is added by a
+  # reporting clinician (typically overlege / spesialist) in this EHR.
+  observations: [Observation!]!
+  conclusion: String
+  producedAt: String!
+}

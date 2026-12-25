@@ -1,0 +1,30 @@
+# Laboratory analysis catalog (excerpt).
+# Codes are LOINC. NPU codes (Nordic Coding for Properties and Units)
+# are also in daily use in Norwegian labs but are out of scope for
+# this v1 catalog. Only analyses exercised by the running example
+# are shown.
+
+analyses:
+  - code: "718-7"
+    display: "Hemoglobin [Mass/volume] in Blood"
+    specimenType: whole_blood
+    units: g/dL
+    referenceRange: "12.0-16.0"
+
+  - code: "2160-0"
+    display: "Creatinine [Mass/volume] in Serum or Plasma"
+    specimenType: serum
+    units: mg/dL
+    referenceRange: "0.7-1.3"
+
+  - code: "2345-7"
+    display: "Glucose [Mass/volume] in Serum or Plasma"
+    specimenType: serum
+    units: mg/dL
+    referenceRange: "70-99"
+
+  - code: "6690-2"
+    display: "Leukocytes [#/volume] in Blood by Automated count"
+    specimenType: whole_blood
+    units: 10*3/uL
+    referenceRange: "4.0-11.0"

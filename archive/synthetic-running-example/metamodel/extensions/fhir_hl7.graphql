@@ -1,0 +1,34 @@
+# FHIR / HL7 domain vocabulary extension.
+#
+# The core metamodel enums (ConceptKind, InterfaceKind, ArtefactKind)
+# are declared as <<extensible>>. This file supplies domain-specific
+# vocabulary that per-system models (M1..M3) may use via
+# @dataConcept, @interface_, or on artefact registry entries.
+#
+# In pure GraphQL SDL enums cannot be extended once declared, so this
+# file provides parallel string-typed marker directives. Per-model
+# tooling may resolve these to enum extensions when a schema-stitching
+# layer is used.
+
+# ---- FHIR resource-family tags (attach to a DataConcept) ----
+directive @fhirResource(
+  name: String!            # e.g. "Patient", "Observation"
+  profileUri: String       # e.g. "http://hl7.org/fhir/StructureDefinition/Observation"
+  version: String = "R4"
+) on OBJECT
+
+# ---- HL7 v2 message-type tags (attach to an Interface) ----
+directive @hl7v2(
+  messageType: String!     # e.g. "OML^O21", "ORU^R01"
+  triggerEvent: String
+) on OBJECT
+
+# ---- LOINC / SNOMED code tagging (attach to a DataConcept or field) ----
+directive @loinc(code: String!, display: String) on OBJECT | FIELD_DEFINITION
+directive @snomed(code: String!, display: String) on OBJECT | FIELD_DEFINITION
+
+# ---- FHIR identifier scheme marker (attach to an identifier field) ----
+directive @fhirIdentifier(
+  system: String!          # OID or URI of the identifier authority
+  use: String = "usual"    # usual | official | temp | secondary | old
+) on FIELD_DEFINITION

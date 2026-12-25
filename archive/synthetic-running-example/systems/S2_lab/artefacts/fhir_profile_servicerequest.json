@@ -1,0 +1,50 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "lab-service-request",
+  "url": "http://lab.local/fhir/StructureDefinition/lab-service-request",
+  "name": "LabServiceRequest",
+  "title": "Sykehuslaboratorium ServiceRequest Profile",
+  "status": "active",
+  "kind": "resource",
+  "abstract": false,
+  "type": "ServiceRequest",
+  "baseDefinition": "http://hl7.no/fhir/StructureDefinition/no-basis-ServiceRequest",
+  "derivation": "constraint",
+  "description": "Constrained ServiceRequest profile derived from no-basis-ServiceRequest as used by the sykehuslaboratorium. Each ServiceRequest corresponds to one internal TestOrder record. External ordering systems that submit a single 'rekvisisjon' with multiple analyses will result in multiple ServiceRequest resources, one per analysis.",
+  "differential": {
+    "element": [
+      {
+        "id": "ServiceRequest.code",
+        "path": "ServiceRequest.code",
+        "min": 1,
+        "max": "1",
+        "binding": {
+          "strength": "required",
+          "description": "Must be a LOINC code drawn from the lab's active analysis catalog."
+        }
+      },
+      {
+        "id": "ServiceRequest.subject",
+        "path": "ServiceRequest.subject",
+        "min": 1,
+        "max": "1",
+        "type": [{ "code": "Reference", "targetProfile": ["http://hl7.no/fhir/StructureDefinition/no-basis-Patient"] }]
+      },
+      {
+        "id": "ServiceRequest.specimen",
+        "path": "ServiceRequest.specimen",
+        "min": 0,
+        "max": "1",
+        "definition": "Populated only after the specimen (prøve) has been drawn. Absence of a specimen means the TestOrder has not yet been fulfilled."
+      },
+      {
+        "id": "ServiceRequest.identifier:placer",
+        "path": "ServiceRequest.identifier",
+        "sliceName": "placer",
+        "min": 1,
+        "max": "1",
+        "definition": "Placer order number = id assigned by the external ordering system (e.g. the fastlegekontor's LabRequest / rekvisisjon id)."
+      }
+    ]
+  }
+}

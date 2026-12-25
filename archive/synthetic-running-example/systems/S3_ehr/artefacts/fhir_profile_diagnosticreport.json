@@ -1,0 +1,40 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "ehr-diagnosticreport",
+  "url": "http://ehr.local/fhir/StructureDefinition/ehr-diagnosticreport",
+  "name": "SykehusjournalDiagnosticReport",
+  "title": "Sykehusjournal DiagnosticReport Profile",
+  "status": "active",
+  "kind": "resource",
+  "abstract": false,
+  "type": "DiagnosticReport",
+  "baseDefinition": "http://hl7.no/fhir/StructureDefinition/no-basis-DiagnosticReport",
+  "derivation": "constraint",
+  "description": "A DiagnosticReport (prøvesvar-rapport) groups one or more related Observations into a single clinician-facing report. In the hospital, a DiagnosticReport is typically produced from a panel of lab observations that share an ordering event, plus optional narrative interpretation. Each DiagnosticReport references at least one Observation.",
+  "differential": {
+    "element": [
+      {
+        "id": "DiagnosticReport.status",
+        "path": "DiagnosticReport.status",
+        "min": 1,
+        "max": "1",
+        "definition": "Status of the report as a whole (partial | preliminary | final | amended | corrected)."
+      },
+      {
+        "id": "DiagnosticReport.result",
+        "path": "DiagnosticReport.result",
+        "min": 1,
+        "max": "*",
+        "type": [{ "code": "Reference", "targetProfile": ["http://ehr.local/fhir/StructureDefinition/ehr-observation"] }],
+        "definition": "The Observations aggregated by this report."
+      },
+      {
+        "id": "DiagnosticReport.conclusion",
+        "path": "DiagnosticReport.conclusion",
+        "min": 0,
+        "max": "1",
+        "definition": "Optional narrative interpretation by the reporting clinician (typically an overlege or spesialist)."
+      }
+    ]
+  }
+}

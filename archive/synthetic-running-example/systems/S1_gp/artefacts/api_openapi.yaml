@@ -1,0 +1,101 @@
+openapi: 3.0.3
+info:
+  title: Fastlegekontor API
+  version: 2.4.0
+  description: |
+    REST API for the family-doctor practice system (Fastlegekontor).
+    Exposes patient, practitioner (fastlege), appointment, and encounter
+    resources. Initiates lab requests (rekvisisjon) to the external
+    hospital laboratory. Patients are identified nationally by
+    fødselsnummer (Folkeregisteret).
+
+servers:
+  - url: https://fastlege.local/api/v2
+
+paths:
+  /patients:
+    get:
+      summary: List patients registered at this practice.
+      responses:
+        "200":
+          description: Array of Patient objects.
+    post:
+      summary: Register a new patient (used from the patient intake form).
+
+  /patients/{id}:
+    get:
+      summary: Retrieve a patient by practice-local identifier.
+      responses:
+        "200":
+          description: A Patient object.
+
+  /practitioners:
+    get:
+      summary: List practitioners (fastleger, sykepleiere) at the practice.
+
+  /appointments:
+    post:
+      summary: Book a new appointment (time) for a patient with a practitioner.
+
+  /encounters/{id}:
+    get:
+      summary: Retrieve an encounter (konsultasjon) materialised from an appointment.
+
+  /lab-requests:
+    post:
+      summary: |
+        Create a lab request (rekvisisjon) for an encounter. The practice
+        treats a lab request as a single opaque referral; individual test
+        ordering and specimen collection are handled downstream by the
+        laboratory.
+
+components:
+  schemas:
+    Patient:
+      type: object
+      required: [id, familyName, givenName, dateOfBirth, fodselsnummer]
+      properties:
+        id:            { type: string, description: "Practice-local patient id" }
+        familyName:    { type: string, description: "Etternavn" }
+        givenName:     { type: string, description: "Fornavn" }
+        dateOfBirth:   { type: string, format: date }
+        fodselsnummer: { type: string, description: "11-digit national identifier from Folkeregisteret" }
+
+    Practitioner:
+      type: object
+      required: [id, familyName, hprNummer, role]
+      properties:
+        id:         { type: string }
+        familyName: { type: string }
+        hprNummer:  { type: string, description: "Helsepersonellregisteret professional identifier" }
+        role:       { type: string, enum: [allmennlege, sykepleier, spesialist] }
+
+    Appointment:
+      type: object
+      required: [id, patientId, practitionerId, scheduledFor]
+      properties:
+        id:              { type: string }
+        patientId:       { type: string }
+        practitionerId:  { type: string }
+        scheduledFor:    { type: string, format: date-time }
+
+    Encounter:
+      type: object
+      required: [id, patientId, practitionerId, appointmentId, startedAt]
+      properties:
+        id:              { type: string }
+        patientId:       { type: string }
+        practitionerId:  { type: string }
+        appointmentId:   { type: string }
+        startedAt:       { type: string, format: date-time }
+        endedAt:         { type: string, format: date-time }
+
+    LabRequest:
+      type: object
+      required: [id, encounterId, requestedBy, requestedAt]
+      properties:
+        id:              { type: string, description: "Practice-side rekvisisjon id" }
+        encounterId:     { type: string }
+        requestedBy:     { type: string, description: "practitionerId" }
+        requestedAt:     { type: string, format: date-time }
+        clinicalContext: { type: string, description: "Free-text clinical reason" }

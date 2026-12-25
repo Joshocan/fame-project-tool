@@ -1,0 +1,40 @@
+{
+  "resourceType": "StructureDefinition",
+  "id": "fastlege-practitioner",
+  "url": "http://fastlege.local/fhir/StructureDefinition/fastlege-practitioner",
+  "name": "FastlegePractitioner",
+  "title": "Fastlegekontor Practitioner Profile",
+  "status": "active",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Practitioner",
+  "baseDefinition": "http://hl7.no/fhir/StructureDefinition/no-basis-Practitioner",
+  "derivation": "constraint",
+  "description": "Constrained Practitioner profile derived from no-basis-Practitioner as used by the fastlegekontor. A Practitioner is a clinician holding an HPR-registered role (allmennlege, sykepleier, or spesialist). Administrative staff (helsesekretær) are NOT modelled as Practitioners.",
+  "differential": {
+    "element": [
+      {
+        "id": "Practitioner.identifier:hpr",
+        "path": "Practitioner.identifier",
+        "sliceName": "hpr",
+        "min": 1,
+        "max": "1",
+        "type": [{ "code": "Identifier" }],
+        "definition": "HPR-nummer from Helsepersonellregisteret; required for all Practitioners in this system. System OID: urn:oid:2.16.578.1.12.4.1.4.4"
+      },
+      {
+        "id": "Practitioner.name.family",
+        "path": "Practitioner.name.family",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Practitioner.qualification.code",
+        "path": "Practitioner.qualification.code",
+        "min": 1,
+        "max": "*",
+        "definition": "One or more qualification codes describing the clinical role. Non-clinical staff (helsesekretær, merkantile ansatte) MUST NOT be represented via this profile."
+      }
+    ]
+  }
+}

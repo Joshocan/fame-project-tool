@@ -1,0 +1,204 @@
+# M3 — Semantic abstraction model for the hospital sykehusjournal (S3).
+#
+# Scope: static structure only.
+#
+# Norwegian context: DIPS-style hospital EHR, patients identified by
+# fødselsnummer (may be absent for MRN-only or D-nummer patients),
+# clinicians modelled broadly (including helsesekretær) — see C1.
+
+schema @systemModel(scope: "Sykehusjournal / clinical record") {
+  query: Query
+}
+type Query { _ping: String }
+
+# ============================================================
+# Component
+# ============================================================
+
+type SykehusjournalSystem
+  @component(kind: system)
+  @justifiedBy(artefact: "S3.record_data_model", role: primary,
+               excerpt: "Narrative description of the core data model exposed by the hospital electronic health record (DIPS-style).")
+{
+  scope: String
+}
+
+# ============================================================
+# Interfaces
+# ============================================================
+
+type SykehusjournalGraphQLAPI
+  @interface_(kind: graphql)
+  @norskHelsenett(serviceType: "graphql-api")
+  @justifiedBy(artefact: "S3.api_graphql", role: primary,
+               excerpt: "Public GraphQL API for the hospital sykehusjournal (DIPS-style EHR). Read-only surface used by clinician workstations, Helsenorge.no portal, and integrating systems.")
+{
+  endpoint: String
+}
+
+type HelsenorgePortalUI
+  @interface_(kind: ui)
+  @helsenorge(channel: "innsyn")
+  @justifiedBy(artefact: "S3.portal_integration_guide", role: primary,
+               excerpt: "The patient-facing portal (Helsenorge.no) reads from the sykehusjournal using the public GraphQL API.")
+
+# ============================================================
+# Data concepts
+# ============================================================
+
+# See C3: S1.Patient ≡ S3.Patient, conditioned on same identifier
+# authority (both use fødselsnummer / Folkeregisteret).
+type Patient
+  @dataConcept(kind: entity)
+  @noBasisProfile(name: "no-basis-Patient")
+  @kjernejournal(role: "consumer")
+  @justifiedBy(artefact: "S3.record_data_model", role: primary,
+               excerpt: "Patients in the sykehusjournal are identified primarily by fødselsnummer (Folkeregisteret, OID urn:oid:2.16.578.1.12.4.1.4.1) and secondarily by a hospital-local identifier (PAS-id / journalnummer).")
+  @justifiedBy(artefact: "S3.api_graphql", role: corroborating,
+               excerpt: "type Patient { id: ID!, fodselsnummer: String, familyName: String!, ...")
+{
+  id: ID! @attribute(datatype: "UUID")
+  # Optional on S3 by design: MRN-only and D-nummer patients exist
+  # without a fødselsnummer. See identifier_scheme_notes.md.
+  fodselsnummer: String @attribute(optional: true)
+    @fodselsnummer(use: "official")
+    @justifiedBy(artefact: "S3.identifier_scheme_notes", role: primary,
+                 excerpt: "The fastlegekontor and the hospital sykehusjournal both use fødselsnummer as the primary patient identifier under the same authority (Folkeregisteret).")
+  familyName: String! @attribute
+  givenName: String! @attribute
+  dateOfBirth: String! @attribute(datatype: "date")
+  hospitalMrn: String @attribute(optional: true)
+    @herId(use: "secondary")
+}
+
+# See C1: S1.Practitioner ≠ S3.Kliniker. Same-sounding role but the
+# sykehusjournal's Kliniker is a broader concept including
+# helsesekretær / admin staff.
+type Kliniker
+  @dataConcept(kind: entity)
+  @justifiedBy(artefact: "S3.record_data_model", role: primary,
+               excerpt: "Anyone with permission to enter into the record is modelled as a Kliniker. This includes HPR-registered clinical staff (allmennleger, sykepleiere, overleger) as well as administrative staff (helsesekretærer) who record factual information such as arrival and discharge times.")
+  @justifiedBy(artefact: "S3.requirements_reporting", role: corroborating,
+               excerpt: "The sykehusjournal deliberately uses the term Kliniker broadly.")
+{
+  id: ID! @attribute(datatype: "UUID")
+  familyName: String! @attribute
+  role: String! @attribute
+    @justifiedBy(artefact: "S3.api_graphql", role: primary,
+                 excerpt: "role: String! # e.g. sykepleier, overlege, helsesekretær, allmennlege")
+  hprNummer: String @attribute(optional: true)
+    @hprNummer(use: "official")
+    @justifiedBy(artefact: "S3.api_graphql", role: primary,
+                 excerpt: "hprNummer: String # optional - only HPR-registered clinical staff have one")
+}
+
+type Encounter
+  @dataConcept(kind: event)
+  @justifiedBy(artefact: "S3.record_data_model", role: primary,
+               excerpt: "An Encounter records a visit or contact between a patient and the hospital.")
+{
+  id: ID! @attribute(datatype: "UUID")
+  patientId: ID! @attribute @relationship(kind: association)
+  klinikerId: ID! @attribute @relationship(kind: association)
+  startedAt: String! @attribute(datatype: "datetime")
+  endedAt: String @attribute(datatype: "datetime", optional: true)
+}
+
+# PatientRecord — the sykehusjournal's per-patient record aggregate
+# (journal). Every Observation for a patient belongsTo their
+# PatientRecord. This is S3's counterpart to S1.Patient and
+# S2.SubjectOfCare — see C4.
+type PatientRecord
+  @dataConcept(kind: document)
+  @kjernejournal(role: "both")
+  @justifiedBy(artefact: "S3.record_data_model", role: primary,
+               excerpt: "Patients in the sykehusjournal are identified primarily by fødselsnummer (Folkeregisteret, OID urn:oid:2.16.578.1.12.4.1.4.1) and secondarily by a hospital-local identifier (PAS-id / journalnummer).")
+  @justifiedBy(artefact: "S3.identifier_scheme_notes", role: corroborating,
+               excerpt: "The fastlegekontor and the hospital sykehusjournal both use fødselsnummer as the primary patient identifier under the same authority (Folkeregisteret).")
+{
+  id: ID!            @attribute(datatype: "UUID")
+  patientId: ID!     @attribute @relationship(kind: composition)   # Record belongs to a Patient
+  fodselsnummer: String @attribute(optional: true)
+    @fodselsnummer(use: "official")
+  hospitalMrn: String @attribute(optional: true)
+    @herId(use: "secondary")
+  openedAt: String! @attribute(datatype: "datetime")
+}
+
+# See C5: S2.ValidatedTest ≡ S3.Observation (conditioned on
+# ValidatedTest.status = 'final').
+type Observation
+  @dataConcept(kind: entity)
+  @noBasisProfile(name: "no-basis-Observation")
+  @justifiedBy(artefact: "S3.fhir_observation", role: primary,
+               excerpt: "Observation as stored in the hospital sykehusjournal (DIPS-style EHR). Each Observation corresponds to one validated laboratory result (svar) received via HL7 ORU^R01 or the laboratory REST API.")
+  @justifiedBy(artefact: "S3.requirements_reporting", role: corroborating,
+               excerpt: "Each incoming validated test (svar) SHALL be stored as one Observation with status = final.")
+{
+  id: ID! @attribute(datatype: "UUID")
+  patientId: ID! @attribute @relationship(kind: association)
+  patientRecordId: ID! @attribute @relationship(kind: association)   # Observation belongsTo PatientRecord
+  externalOrderId: String! @attribute
+    @justifiedBy(artefact: "S3.fhir_observation", role: primary,
+                 excerpt: "Placer order number carried through from the ordering system (e.g. the fastlegekontor's rekvisisjon id).")
+  code: String! @attribute
+    @loinc(code: "718-7", display: "Hemoglobin [Mass/volume] in Blood")
+  valueNumeric: Float @attribute(optional: true)
+  valueString: String @attribute(optional: true)
+  unit: String @attribute(optional: true)
+  status: String! @attribute
+  observedAt: String! @attribute(datatype: "datetime")
+}
+
+# See C4: S3.DiagnosticReport refines/aggregates S2.ValidatedTest.
+type DiagnosticReport
+  @dataConcept(kind: document)
+  @noBasisProfile(name: "no-basis-DiagnosticReport")
+  @justifiedBy(artefact: "S3.fhir_diagnosticreport", role: primary,
+               excerpt: "A DiagnosticReport (prøvesvar-rapport) groups one or more related Observations into a single clinician-facing report.")
+  @justifiedBy(artefact: "S3.record_data_model", role: corroborating,
+               excerpt: "A DiagnosticReport (prøvesvar-rapport) aggregates one or more related Observations into a single clinician-facing report, optionally with a narrative conclusion by an overlege or spesialist.")
+{
+  id: ID! @attribute(datatype: "UUID")
+  patientId: ID! @attribute @relationship(kind: association)
+  encounterId: ID @attribute(optional: true) @relationship(kind: association)   # Encounter contains DiagnosticReport
+  klinikerId: ID! @attribute @relationship(kind: association)
+  status: String! @attribute
+  observationIds: [ID!]! @attribute @relationship(kind: composition)             # DiagnosticReport documents Observation
+  conclusion: String @attribute(optional: true)
+  producedAt: String! @attribute(datatype: "datetime")
+}
+
+# ============================================================
+# Relationships
+# ============================================================
+
+type ReportAggregatesObservations
+  @relationship(kind: composition)
+  @constraint(kind: cardinality, expression: "DiagnosticReport 1 → Observation 1..*")
+
+type ObservationBelongsToPatientRecord
+  @relationship(kind: association)
+  @constraint(kind: cardinality, expression: "PatientRecord 1 → Observation 0..*")
+
+type EncounterContainsDiagnosticReport
+  @relationship(kind: composition)
+  @constraint(kind: cardinality, expression: "Encounter 1 → DiagnosticReport 0..*")
+
+# ============================================================
+# Constraints
+# ============================================================
+
+type LabObservationImmutable
+  @constraint(kind: invariant,
+              expression: "Observation MUST NOT be edited in place after ingestion",
+              formal: false)
+  @justifiedBy(artefact: "S3.requirements_reporting", role: primary,
+               excerpt: "An Observation MUST NOT be edited in place after ingestion. Errors are handled by creating a new Observation with status = corrected and linking to the original.")
+
+type PortalOnlyFinal
+  @constraint(kind: invariant,
+              expression: "portal-visible Observation.status = 'final'",
+              formal: true)
+  @justifiedBy(artefact: "S3.portal_integration_guide", role: primary,
+               excerpt: "The portal filters out anything that is not final. Preliminary observations are never exposed to patients.")

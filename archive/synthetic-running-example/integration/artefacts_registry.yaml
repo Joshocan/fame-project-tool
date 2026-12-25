@@ -1,0 +1,59 @@
+# Canonical SourceArtefact list for the integration bundle.
+#
+# These artefacts are authored by the integration engineer and
+# describe cross-system observations, mappings, and reconciliation
+# rules. They are the INPUT to the correspondence-recovery pipeline
+# (they are not owned by S1, S2, or S3 individually).
+#
+# Ids use the `INT.` prefix so they never collide with system-owned
+# artefact ids (`S1.*`, `S2.*`, `S3.*`).
+
+artefacts:
+
+  - id: INT.practitioner_vs_kliniker_note
+    uri: artefact://running_example/integration/practitioner_vs_kliniker_note.md
+    kind: manual                          # field note / integrator narrative
+    path: integration/artefacts/practitioner_vs_kliniker_note.md
+    system: INTEGRATION
+
+  - id: INT.labrequest_decomposition_mapping
+    uri: artefact://running_example/integration/labrequest_decomposition_mapping.md
+    kind: manual
+    path: integration/artefacts/labrequest_decomposition_mapping.md
+    system: INTEGRATION
+
+  - id: INT.patient_identity_reconciliation
+    uri: artefact://running_example/integration/patient_identity_reconciliation.md
+    kind: manual
+    path: integration/artefacts/patient_identity_reconciliation.md
+    system: INTEGRATION
+
+  - id: INT.requestedtest_laboratorytest_mapping
+    uri: artefact://running_example/integration/requestedtest_laboratorytest_mapping.md
+    kind: manual
+    path: integration/artefacts/requestedtest_laboratorytest_mapping.md
+    system: INTEGRATION
+
+  - id: INT.svar_export_status_rule
+    uri: artefact://running_example/integration/svar_export_status_rule.md
+    kind: manual
+    path: integration/artefacts/svar_export_status_rule.md
+    system: INTEGRATION
+
+  - id: INT.observation_report_aggregation
+    uri: artefact://running_example/integration/observation_report_aggregation.md
+    kind: manual
+    path: integration/artefacts/observation_report_aggregation.md
+    system: INTEGRATION
+
+  - id: INT.message_flow_over_nhn
+    uri: artefact://running_example/integration/message_flow_over_nhn.md
+    kind: manual
+    path: integration/artefacts/message_flow_over_nhn.md
+    system: INTEGRATION
+
+  - id: INT.kjernejournal_role_notes
+    uri: artefact://running_example/integration/kjernejournal_role_notes.md
+    kind: manual
+    path: integration/artefacts/kjernejournal_role_notes.md
+    system: INTEGRATION

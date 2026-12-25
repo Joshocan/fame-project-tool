@@ -1,0 +1,695 @@
+{
+  "model": "M3",
+  "system": "S3_ehr",
+  "instances": {
+    "Kliniker": [
+      {
+        "id": "S3-CLIN-2201",
+        "familyName": "Berg",
+        "role": "helsesekret\u00e6r",
+        "hprNummer": null,
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "This includes HPR-registered clinical staff (allmennleger, sykepleiere, overleger) as well as administrative staff (helsesekret\u00e6rer) who record factual information such as arrival and discharge times."
+          }
+        ]
+      },
+      {
+        "id": "S3-CLIN-2210",
+        "familyName": "Owusu",
+        "role": "overlege",
+        "hprNummer": "087611",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "Anyone with permission to enter into the record is modelled as a Kliniker."
+          }
+        ]
+      },
+      {
+        "id": "S3-CLIN-2211",
+        "familyName": "Nilsen",
+        "role": "helsesekret\u00e6r",
+        "hprNummer": null,
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "This includes HPR-registered clinical staff (allmennleger, sykepleiere, overleger) as well as administrative staff (helsesekret\u00e6rer) who record factual information such as arrival and discharge times."
+          }
+        ]
+      },
+      {
+        "id": "S3-CLIN-2212",
+        "familyName": "Chen",
+        "role": "sykepleier",
+        "hprNummer": "093407",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "Anyone with permission to enter into the record is modelled as a Kliniker."
+          }
+        ]
+      },
+      {
+        "id": "S3-CLIN-2213",
+        "familyName": "Novak",
+        "role": "helsesekret\u00e6r",
+        "hprNummer": null,
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "This includes HPR-registered clinical staff (allmennleger, sykepleiere, overleger) as well as administrative staff (helsesekret\u00e6rer) who record factual information such as arrival and discharge times."
+          }
+        ]
+      }
+    ],
+    "PatientRecord": [
+      {
+        "id": "S3-REC-PAT-A",
+        "patientId": "S3-PAT-A",
+        "fodselsnummer": "03117440159",
+        "hospitalMrn": "PAS-778201",
+        "openedAt": "2026-07-16T08:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "Patients in the sykehusjournal are identified primarily by f\u00f8dselsnummer (Folkeregisteret, OID urn:oid:2.16.578.1.12.4.1.4.1) and secondarily by a hospital-local identifier (PAS-id / journalnummer)."
+          }
+        ]
+      },
+      {
+        "id": "S3-REC-PAT-B",
+        "patientId": "S3-PAT-B",
+        "fodselsnummer": "30086240005",
+        "hospitalMrn": "PAS-780110",
+        "openedAt": "2026-07-17T08:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "Patients in the sykehusjournal are identified primarily by f\u00f8dselsnummer (Folkeregisteret, OID urn:oid:2.16.578.1.12.4.1.4.1) and secondarily by a hospital-local identifier (PAS-id / journalnummer)."
+          }
+        ]
+      },
+      {
+        "id": "S3-REC-PAT-C",
+        "patientId": "S3-PAT-C",
+        "fodselsnummer": null,
+        "hospitalMrn": "PAS-778999",
+        "openedAt": "2026-07-15T08:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "Patients in the sykehusjournal are identified primarily by f\u00f8dselsnummer (Folkeregisteret, OID urn:oid:2.16.578.1.12.4.1.4.1) and secondarily by a hospital-local identifier (PAS-id / journalnummer)."
+          }
+        ]
+      },
+      {
+        "id": "S3-REC-PAT-D",
+        "patientId": "S3-PAT-D",
+        "fodselsnummer": "22035540168",
+        "hospitalMrn": "PAS-777050",
+        "openedAt": "2026-07-18T08:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "Patients in the sykehusjournal are identified primarily by f\u00f8dselsnummer (Folkeregisteret, OID urn:oid:2.16.578.1.12.4.1.4.1) and secondarily by a hospital-local identifier (PAS-id / journalnummer)."
+          }
+        ]
+      },
+      {
+        "id": "S3-REC-PAT-E",
+        "patientId": "S3-PAT-E",
+        "fodselsnummer": "14029140023",
+        "hospitalMrn": "PAS-778333",
+        "openedAt": "2026-07-14T08:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "Patients in the sykehusjournal are identified primarily by f\u00f8dselsnummer (Folkeregisteret, OID urn:oid:2.16.578.1.12.4.1.4.1) and secondarily by a hospital-local identifier (PAS-id / journalnummer)."
+          }
+        ]
+      },
+      {
+        "id": "S3-REC-PAT-F",
+        "patientId": "S3-PAT-F",
+        "fodselsnummer": "15068040164",
+        "hospitalMrn": "PAS-777800",
+        "openedAt": "2026-07-10T08:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "Patients in the sykehusjournal are identified primarily by f\u00f8dselsnummer (Folkeregisteret, OID urn:oid:2.16.578.1.12.4.1.4.1) and secondarily by a hospital-local identifier (PAS-id / journalnummer)."
+          }
+        ]
+      },
+      {
+        "id": "S3-REC-PAT-G",
+        "patientId": "S3-PAT-G",
+        "fodselsnummer": "27037240066",
+        "hospitalMrn": "PAS-778120",
+        "openedAt": "2026-07-12T08:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "Patients in the sykehusjournal are identified primarily by f\u00f8dselsnummer (Folkeregisteret, OID urn:oid:2.16.578.1.12.4.1.4.1) and secondarily by a hospital-local identifier (PAS-id / journalnummer)."
+          }
+        ]
+      },
+      {
+        "id": "S3-REC-PAT-H",
+        "patientId": "S3-PAT-H",
+        "fodselsnummer": "04128540046",
+        "hospitalMrn": "PAS-779010",
+        "openedAt": "2026-07-13T08:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "Patients in the sykehusjournal are identified primarily by f\u00f8dselsnummer (Folkeregisteret, OID urn:oid:2.16.578.1.12.4.1.4.1) and secondarily by a hospital-local identifier (PAS-id / journalnummer)."
+          }
+        ]
+      }
+    ],
+    "Patient": [
+      {
+        "id": "S3-PAT-A",
+        "fodselsnummer": "03117440159",
+        "familyName": "Nordmann",
+        "givenName": "Ola",
+        "dateOfBirth": "1974-11-03",
+        "hospitalMrn": "PAS-778201",
+        "_provenance": [
+          {
+            "artefact": "S3.identifier_scheme_notes",
+            "role": "primary",
+            "excerpt": "The fastlegekontor and the hospital sykehusjournal both use f\u00f8dselsnummer as the primary patient identifier under the same authority (Folkeregisteret)."
+          }
+        ]
+      },
+      {
+        "id": "S3-PAT-B",
+        "fodselsnummer": "30086240005",
+        "familyName": "Hansen",
+        "givenName": "Kari",
+        "dateOfBirth": "1962-08-30",
+        "hospitalMrn": "PAS-780110",
+        "_provenance": [
+          {
+            "artefact": "S3.identifier_scheme_notes",
+            "role": "primary",
+            "excerpt": "The fastlegekontor and the hospital sykehusjournal both use f\u00f8dselsnummer as the primary patient identifier under the same authority (Folkeregisteret)."
+          }
+        ]
+      },
+      {
+        "id": "S3-PAT-C",
+        "fodselsnummer": null,
+        "familyName": "Berg",
+        "givenName": "Ingrid",
+        "dateOfBirth": "1988-05-12",
+        "hospitalMrn": "PAS-778999",
+        "_provenance": [
+          {
+            "artefact": "S3.identifier_scheme_notes",
+            "role": "primary",
+            "excerpt": "The fastlegekontor and the hospital sykehusjournal both use f\u00f8dselsnummer as the primary patient identifier under the same authority (Folkeregisteret)."
+          }
+        ]
+      },
+      {
+        "id": "S3-PAT-D",
+        "fodselsnummer": "22035540168",
+        "familyName": "Ahmed",
+        "givenName": "Yusuf",
+        "dateOfBirth": "1955-03-22",
+        "hospitalMrn": "PAS-777050",
+        "_provenance": [
+          {
+            "artefact": "S3.identifier_scheme_notes",
+            "role": "primary",
+            "excerpt": "The fastlegekontor and the hospital sykehusjournal both use f\u00f8dselsnummer as the primary patient identifier under the same authority (Folkeregisteret)."
+          }
+        ]
+      },
+      {
+        "id": "S3-PAT-E",
+        "fodselsnummer": "14029140023",
+        "familyName": "Larsen",
+        "givenName": "Nora",
+        "dateOfBirth": "1991-02-14",
+        "hospitalMrn": "PAS-778333",
+        "_provenance": [
+          {
+            "artefact": "S3.identifier_scheme_notes",
+            "role": "primary",
+            "excerpt": "The fastlegekontor and the hospital sykehusjournal both use f\u00f8dselsnummer as the primary patient identifier under the same authority (Folkeregisteret)."
+          }
+        ]
+      },
+      {
+        "id": "S3-PAT-F",
+        "fodselsnummer": "15068040164",
+        "familyName": "Solheim",
+        "givenName": "Anders",
+        "dateOfBirth": "1980-06-15",
+        "hospitalMrn": "PAS-777800",
+        "_provenance": [
+          {
+            "artefact": "S3.identifier_scheme_notes",
+            "role": "primary",
+            "excerpt": "The fastlegekontor and the hospital sykehusjournal both use f\u00f8dselsnummer as the primary patient identifier under the same authority (Folkeregisteret)."
+          }
+        ]
+      },
+      {
+        "id": "S3-PAT-G",
+        "fodselsnummer": "27037240066",
+        "familyName": "El-Sayed",
+        "givenName": "Fatima",
+        "dateOfBirth": "1972-03-27",
+        "hospitalMrn": "PAS-778120",
+        "_provenance": [
+          {
+            "artefact": "S3.identifier_scheme_notes",
+            "role": "primary",
+            "excerpt": "The fastlegekontor and the hospital sykehusjournal both use f\u00f8dselsnummer as the primary patient identifier under the same authority (Folkeregisteret)."
+          }
+        ]
+      },
+      {
+        "id": "S3-PAT-H",
+        "fodselsnummer": "04128540046",
+        "familyName": "Bj\u00f8rk",
+        "givenName": "Signe",
+        "dateOfBirth": "1985-12-04",
+        "hospitalMrn": "PAS-779010",
+        "_provenance": [
+          {
+            "artefact": "S3.identifier_scheme_notes",
+            "role": "primary",
+            "excerpt": "The fastlegekontor and the hospital sykehusjournal both use f\u00f8dselsnummer as the primary patient identifier under the same authority (Folkeregisteret)."
+          }
+        ]
+      }
+    ],
+    "Encounter": [
+      {
+        "id": "S3-ENC-PAT-A-1",
+        "patientId": "S3-PAT-A",
+        "klinikerId": "S3-CLIN-2201",
+        "startedAt": "2026-07-16T14:00:00Z",
+        "endedAt": "2026-07-16T14:15:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "An Encounter records a visit or contact between a patient and the hospital."
+          }
+        ]
+      },
+      {
+        "id": "S3-ENC-PAT-B-1",
+        "patientId": "S3-PAT-B",
+        "klinikerId": "S3-CLIN-2211",
+        "startedAt": "2026-07-17T14:00:00Z",
+        "endedAt": "2026-07-17T14:15:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "An Encounter records a visit or contact between a patient and the hospital."
+          }
+        ]
+      },
+      {
+        "id": "S3-ENC-PAT-C-1",
+        "patientId": "S3-PAT-C",
+        "klinikerId": "S3-CLIN-2201",
+        "startedAt": "2026-07-15T14:00:00Z",
+        "endedAt": "2026-07-15T14:15:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "An Encounter records a visit or contact between a patient and the hospital."
+          }
+        ]
+      },
+      {
+        "id": "S3-ENC-PAT-E-1",
+        "patientId": "S3-PAT-E",
+        "klinikerId": "S3-CLIN-2212",
+        "startedAt": "2026-07-14T14:00:00Z",
+        "endedAt": "2026-07-14T14:15:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "An Encounter records a visit or contact between a patient and the hospital."
+          }
+        ]
+      },
+      {
+        "id": "S3-ENC-PAT-F-1",
+        "patientId": "S3-PAT-F",
+        "klinikerId": "S3-CLIN-2201",
+        "startedAt": "2026-07-10T14:00:00Z",
+        "endedAt": "2026-07-10T14:15:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "An Encounter records a visit or contact between a patient and the hospital."
+          }
+        ]
+      },
+      {
+        "id": "S3-ENC-PAT-F-2",
+        "patientId": "S3-PAT-F",
+        "klinikerId": "S3-CLIN-2213",
+        "startedAt": "2026-07-18T14:00:00Z",
+        "endedAt": "2026-07-18T14:15:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "An Encounter records a visit or contact between a patient and the hospital."
+          }
+        ]
+      },
+      {
+        "id": "S3-ENC-PAT-G-1",
+        "patientId": "S3-PAT-G",
+        "klinikerId": "S3-CLIN-2211",
+        "startedAt": "2026-07-12T14:00:00Z",
+        "endedAt": "2026-07-12T14:15:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "An Encounter records a visit or contact between a patient and the hospital."
+          }
+        ]
+      },
+      {
+        "id": "S3-ENC-PAT-H-1",
+        "patientId": "S3-PAT-H",
+        "klinikerId": "S3-CLIN-2212",
+        "startedAt": "2026-07-13T14:00:00Z",
+        "endedAt": "2026-07-13T14:15:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.record_data_model",
+            "role": "primary",
+            "excerpt": "An Encounter records a visit or contact between a patient and the hospital."
+          }
+        ]
+      }
+    ],
+    "Observation": [
+      {
+        "id": "OBS-PAT-A-1-1",
+        "patientId": "S3-PAT-A",
+        "patientRecordId": "S3-REC-PAT-A",
+        "externalOrderId": "S1-LR-PAT-A-1",
+        "code": "718-7",
+        "valueNumeric": 13.6,
+        "valueString": null,
+        "unit": "g/dL",
+        "status": "final",
+        "observedAt": "2026-07-16T09:34:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.requirements_reporting",
+            "role": "primary",
+            "excerpt": "Each incoming validated test (svar) SHALL be stored as one Observation with status = final."
+          }
+        ]
+      },
+      {
+        "id": "OBS-PAT-A-1-2",
+        "patientId": "S3-PAT-A",
+        "patientRecordId": "S3-REC-PAT-A",
+        "externalOrderId": "S1-LR-PAT-A-1",
+        "code": "2160-0",
+        "valueNumeric": 0.94,
+        "valueString": null,
+        "unit": "mg/dL",
+        "status": "final",
+        "observedAt": "2026-07-16T09:34:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.requirements_reporting",
+            "role": "primary",
+            "excerpt": "Each incoming validated test (svar) SHALL be stored as one Observation with status = final."
+          }
+        ]
+      },
+      {
+        "id": "OBS-PAT-E-1-1",
+        "patientId": "S3-PAT-E",
+        "patientRecordId": "S3-REC-PAT-E",
+        "externalOrderId": "S1-LR-PAT-E-1",
+        "code": "718-7",
+        "valueNumeric": 15.2,
+        "valueString": null,
+        "unit": "g/dL",
+        "status": "final",
+        "observedAt": "2026-07-14T09:34:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.requirements_reporting",
+            "role": "primary",
+            "excerpt": "Each incoming validated test (svar) SHALL be stored as one Observation with status = final."
+          }
+        ]
+      },
+      {
+        "id": "OBS-PAT-F-1-1",
+        "patientId": "S3-PAT-F",
+        "patientRecordId": "S3-REC-PAT-F",
+        "externalOrderId": "S1-LR-PAT-F-1",
+        "code": "2345-7",
+        "valueNumeric": 92.0,
+        "valueString": null,
+        "unit": "mg/dL",
+        "status": "final",
+        "observedAt": "2026-07-10T09:34:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.requirements_reporting",
+            "role": "primary",
+            "excerpt": "Each incoming validated test (svar) SHALL be stored as one Observation with status = final."
+          }
+        ]
+      },
+      {
+        "id": "OBS-PAT-F-1-2",
+        "patientId": "S3-PAT-F",
+        "patientRecordId": "S3-REC-PAT-F",
+        "externalOrderId": "S1-LR-PAT-F-1",
+        "code": "2160-0",
+        "valueNumeric": 1.15,
+        "valueString": null,
+        "unit": "mg/dL",
+        "status": "final",
+        "observedAt": "2026-07-10T09:34:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.requirements_reporting",
+            "role": "primary",
+            "excerpt": "Each incoming validated test (svar) SHALL be stored as one Observation with status = final."
+          }
+        ]
+      },
+      {
+        "id": "OBS-PAT-F-2-1",
+        "patientId": "S3-PAT-F",
+        "patientRecordId": "S3-REC-PAT-F",
+        "externalOrderId": "S1-LR-PAT-F-2",
+        "code": "6690-2",
+        "valueNumeric": 7.4,
+        "valueString": null,
+        "unit": "10*3/uL",
+        "status": "final",
+        "observedAt": "2026-07-18T09:34:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.requirements_reporting",
+            "role": "primary",
+            "excerpt": "Each incoming validated test (svar) SHALL be stored as one Observation with status = final."
+          }
+        ]
+      },
+      {
+        "id": "OBS-PAT-G-1-1",
+        "patientId": "S3-PAT-G",
+        "patientRecordId": "S3-REC-PAT-G",
+        "externalOrderId": "S1-LR-PAT-G-1",
+        "code": "2160-0",
+        "valueNumeric": 1.42,
+        "valueString": null,
+        "unit": "mg/dL",
+        "status": "final",
+        "observedAt": "2026-07-12T09:34:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.requirements_reporting",
+            "role": "primary",
+            "excerpt": "Each incoming validated test (svar) SHALL be stored as one Observation with status = final."
+          }
+        ]
+      },
+      {
+        "id": "OBS-PAT-H-1-1",
+        "patientId": "S3-PAT-H",
+        "patientRecordId": "S3-REC-PAT-H",
+        "externalOrderId": "S1-LR-PAT-H-1",
+        "code": "2345-7",
+        "valueNumeric": 78.0,
+        "valueString": null,
+        "unit": "mg/dL",
+        "status": "final",
+        "observedAt": "2026-07-13T09:34:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.requirements_reporting",
+            "role": "primary",
+            "excerpt": "Each incoming validated test (svar) SHALL be stored as one Observation with status = final."
+          }
+        ]
+      }
+    ],
+    "DiagnosticReport": [
+      {
+        "id": "S3-DR-PAT-A-1",
+        "patientId": "S3-PAT-A",
+        "encounterId": "S3-ENC-PAT-A-1",
+        "klinikerId": "S3-CLIN-2210",
+        "status": "final",
+        "observationIds": [
+          "OBS-PAT-A-1-1",
+          "OBS-PAT-A-1-2"
+        ],
+        "conclusion": "Rutine-blodpr\u00f8ver: FBC og nyrefunksjon.",
+        "producedAt": "2026-07-16T15:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.fhir_diagnosticreport",
+            "role": "primary",
+            "excerpt": "A DiagnosticReport (pr\u00f8vesvar-rapport) groups one or more related Observations into a single clinician-facing report."
+          }
+        ]
+      },
+      {
+        "id": "S3-DR-PAT-E-1",
+        "patientId": "S3-PAT-E",
+        "encounterId": "S3-ENC-PAT-E-1",
+        "klinikerId": "S3-CLIN-2210",
+        "status": "final",
+        "observationIds": [
+          "OBS-PAT-E-1-1"
+        ],
+        "conclusion": "Baseline hemoglobin.",
+        "producedAt": "2026-07-14T15:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.fhir_diagnosticreport",
+            "role": "primary",
+            "excerpt": "A DiagnosticReport (pr\u00f8vesvar-rapport) groups one or more related Observations into a single clinician-facing report."
+          }
+        ]
+      },
+      {
+        "id": "S3-DR-PAT-F-1",
+        "patientId": "S3-PAT-F",
+        "encounterId": "S3-ENC-PAT-F-1",
+        "klinikerId": "S3-CLIN-2210",
+        "status": "final",
+        "observationIds": [
+          "OBS-PAT-F-1-1",
+          "OBS-PAT-F-1-2"
+        ],
+        "conclusion": "Etter-ferie-kontroll: glukose + kreatinin.",
+        "producedAt": "2026-07-10T15:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.fhir_diagnosticreport",
+            "role": "primary",
+            "excerpt": "A DiagnosticReport (pr\u00f8vesvar-rapport) groups one or more related Observations into a single clinician-facing report."
+          }
+        ]
+      },
+      {
+        "id": "S3-DR-PAT-F-2",
+        "patientId": "S3-PAT-F",
+        "encounterId": "S3-ENC-PAT-F-2",
+        "klinikerId": "S3-CLIN-2210",
+        "status": "final",
+        "observationIds": [
+          "OBS-PAT-F-2-1"
+        ],
+        "conclusion": "Gjentatt WBC etter hematologisk anbefaling.",
+        "producedAt": "2026-07-18T15:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.fhir_diagnosticreport",
+            "role": "primary",
+            "excerpt": "A DiagnosticReport (pr\u00f8vesvar-rapport) groups one or more related Observations into a single clinician-facing report."
+          }
+        ]
+      },
+      {
+        "id": "S3-DR-PAT-G-1",
+        "patientId": "S3-PAT-G",
+        "encounterId": "S3-ENC-PAT-G-1",
+        "klinikerId": "S3-CLIN-2210",
+        "status": "final",
+        "observationIds": [
+          "OBS-PAT-G-1-1"
+        ],
+        "conclusion": "Nyrefunksjonskontroll.",
+        "producedAt": "2026-07-12T15:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.fhir_diagnosticreport",
+            "role": "primary",
+            "excerpt": "A DiagnosticReport (pr\u00f8vesvar-rapport) groups one or more related Observations into a single clinician-facing report."
+          }
+        ]
+      },
+      {
+        "id": "S3-DR-PAT-H-1",
+        "patientId": "S3-PAT-H",
+        "encounterId": "S3-ENC-PAT-H-1",
+        "klinikerId": "S3-CLIN-2210",
+        "status": "final",
+        "observationIds": [
+          "OBS-PAT-H-1-1"
+        ],
+        "conclusion": "\u00c5rlig helsekontroll.",
+        "producedAt": "2026-07-13T15:00:00Z",
+        "_provenance": [
+          {
+            "artefact": "S3.fhir_diagnosticreport",
+            "role": "primary",
+            "excerpt": "A DiagnosticReport (pr\u00f8vesvar-rapport) groups one or more related Observations into a single clinician-facing report."
+          }
+        ]
+      }
+    ]
+  }
+}

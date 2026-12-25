@@ -1,0 +1,26 @@
+# Declares which SystemModels this integration bundle relates.
+# Consumed by the correspondence-recovery pipeline to seed
+# ParticipatingModel entries in the CorrespondenceModel it produces.
+#
+# Conforms to the ParticipatingModel type in
+# metamodel/correspondence.graphql.
+
+id: healthcare_interop_bundle
+scope: |
+  Cross-system correspondences among the Norwegian healthcare
+  scenario: Fastlegekontor (S1), Sykehuslaboratorium (S2), and
+  Sykehusjournal / DIPS-style EHR (S3).
+
+participating:
+  - ref: M1
+    alias: S1
+    uri: systems/S1_gp/model/M1.graphql
+    displayName: "Fastlegekontor"
+  - ref: M2
+    alias: S2
+    uri: systems/S2_lab/model/M2.graphql
+    displayName: "Sykehuslaboratorium"
+  - ref: M3
+    alias: S3
+    uri: systems/S3_ehr/model/M3.graphql
+    displayName: "Sykehusjournal (DIPS-style)"

@@ -1,0 +1,135 @@
+# Canonical SourceArtefact list for the running example.
+#
+# Every model element and every correspondence uses `id` from this
+# file when declaring @justifiedBy provenance. `uri` is a stable
+# identifier the pipeline can resolve back to the file at `path`.
+
+artefacts:
+
+  # ---------------- S1 — Fastlegekontor (GP practice) ----------------
+  - id: S1.api_openapi
+    uri: artefact://running_example/S1_gp/api_openapi.yaml
+    kind: apiDoc
+    path: systems/S1_gp/artefacts/api_openapi.yaml
+    system: S1
+
+  - id: S1.patient_intake_form
+    uri: artefact://running_example/S1_gp/patient_intake_form.md
+    kind: requirement
+    path: systems/S1_gp/artefacts/patient_intake_form.md
+    system: S1
+
+  - id: S1.requirements
+    uri: artefact://running_example/S1_gp/requirements.md
+    kind: requirement
+    path: systems/S1_gp/artefacts/requirements.md
+    system: S1
+
+  - id: S1.db_schema
+    uri: artefact://running_example/S1_gp/db_schema.sql
+    kind: schema
+    path: systems/S1_gp/artefacts/db_schema.sql
+    system: S1
+
+  - id: S1.fhir_practitioner
+    uri: artefact://running_example/S1_gp/fhir_profile_practitioner.json
+    kind: profile
+    path: systems/S1_gp/artefacts/fhir_profile_practitioner.json
+    system: S1
+
+  - id: S1.workflow_appointment
+    uri: artefact://running_example/S1_gp/workflow_appointment.md
+    kind: workflowDoc
+    path: systems/S1_gp/artefacts/workflow_appointment.md
+    system: S1
+
+  # Note: `integration_notes.md` used to live under S1 but has been moved
+  # to the integrator's bundle (see archive/synthetic-running-example/integration/) because
+  # cross-system knowledge is authored by the integration engineer, not
+  # by the system itself.
+
+  # ---------------- S2 — Sykehuslaboratorium (hospital lab) ----------------
+  - id: S2.hl7_message_spec
+    uri: artefact://running_example/S2_lab/hl7_message_spec.md
+    kind: manual
+    path: systems/S2_lab/artefacts/hl7_message_spec.md
+    system: S2
+
+  - id: S2.db_schema
+    uri: artefact://running_example/S2_lab/db_schema.sql
+    kind: schema
+    path: systems/S2_lab/artefacts/db_schema.sql
+    system: S2
+
+  - id: S2.api_reference
+    uri: artefact://running_example/S2_lab/api_reference.md
+    kind: apiDoc
+    path: systems/S2_lab/artefacts/api_reference.md
+    system: S2
+
+  - id: S2.test_catalog
+    uri: artefact://running_example/S2_lab/test_catalog.yaml
+    kind: schema
+    path: systems/S2_lab/artefacts/test_catalog.yaml
+    system: S2
+
+  - id: S2.requirements
+    uri: artefact://running_example/S2_lab/requirements.md
+    kind: requirement
+    path: systems/S2_lab/artefacts/requirements.md
+    system: S2
+
+  - id: S2.fhir_servicerequest
+    uri: artefact://running_example/S2_lab/fhir_profile_servicerequest.json
+    kind: profile
+    path: systems/S2_lab/artefacts/fhir_profile_servicerequest.json
+    system: S2
+
+  - id: S2.data_dictionary
+    uri: artefact://running_example/S2_lab/sample_data_dictionary.md
+    kind: manual
+    path: systems/S2_lab/artefacts/sample_data_dictionary.md
+    system: S2
+
+  # ---------------- S3 — Sykehusjournal (DIPS-style hospital EHR) ----------------
+  - id: S3.fhir_observation
+    uri: artefact://running_example/S3_ehr/fhir_profile_observation.json
+    kind: profile
+    path: systems/S3_ehr/artefacts/fhir_profile_observation.json
+    system: S3
+
+  - id: S3.fhir_diagnosticreport
+    uri: artefact://running_example/S3_ehr/fhir_profile_diagnosticreport.json
+    kind: profile
+    path: systems/S3_ehr/artefacts/fhir_profile_diagnosticreport.json
+    system: S3
+
+  - id: S3.api_graphql
+    uri: artefact://running_example/S3_ehr/api_graphql_schema.graphql
+    kind: apiDoc
+    path: systems/S3_ehr/artefacts/api_graphql_schema.graphql
+    system: S3
+
+  - id: S3.record_data_model
+    uri: artefact://running_example/S3_ehr/record_data_model.md
+    kind: manual
+    path: systems/S3_ehr/artefacts/record_data_model.md
+    system: S3
+
+  - id: S3.portal_integration_guide
+    uri: artefact://running_example/S3_ehr/portal_integration_guide.md
+    kind: integrationGuide
+    path: systems/S3_ehr/artefacts/portal_integration_guide.md
+    system: S3
+
+  - id: S3.requirements_reporting
+    uri: artefact://running_example/S3_ehr/requirements_reporting.md
+    kind: requirement
+    path: systems/S3_ehr/artefacts/requirements_reporting.md
+    system: S3
+
+  - id: S3.identifier_scheme_notes
+    uri: artefact://running_example/S3_ehr/identifier_scheme_notes.md
+    kind: manual
+    path: systems/S3_ehr/artefacts/identifier_scheme_notes.md
+    system: S3
