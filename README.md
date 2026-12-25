@@ -7,9 +7,20 @@ FAME builds FeatureIDE-compatible feature models from textual artefacts using fo
 - `ss_rag` — single-stage retrieval-augmented generation
 - `is_rag` — iterative retrieval-augmented generation
 
-For the paper-specific reproduction workflow, see:
+## Corpus dependency
 
-- `MODELS_2026_EXPERIMENT.md`
+The curated source corpus is maintained in the `corpora/fame-corpus`
+Git submodule. The FAME repository pins the corpus revision used by this
+checkout; corpus files are maintained in the corpus repository itself.
+
+After cloning FAME, initialize the pinned corpus with:
+
+```bash
+git submodule update --init --recursive
+```
+
+To inspect the corpus build process and catalogue, see
+`corpora/fame-corpus/README.md`.
 
 ## 1) Initial setup
 

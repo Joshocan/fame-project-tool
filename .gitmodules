@@ -1,0 +1,3 @@
+[submodule "corpora/fame-corpus"]
+	path = corpora/fame-corpus
+	url = https://github.com/Joshocan/fame-corpus.git
