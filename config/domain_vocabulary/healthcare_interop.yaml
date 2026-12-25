@@ -1,0 +1,194 @@
+# Domain vocabulary — Norwegian healthcare interoperability
+#
+# Populates the extensible enums (§4 of the core-metamodel extraction
+# prompt) with the values used across the running-example artefacts.
+# Injected into the prompt as the DOMAIN_VOCABULARY placeholder value.
+
+id: healthcare_interop
+version: "1.0.0"
+displayName: "Norwegian Healthcare Interoperability"
+domainId: healthcare
+domain: "Norwegian healthcare interoperability"
+description: |
+  Fastlegekontor + Sykehuslaboratorium + Sykehusjournal (DIPS-style).
+  Norwegian identifier authorities (fødselsnummer, HPR-nummer,
+  HER-id), FHIR resources and no-basis-* profiles, national services
+  (Kjernejournal, Helsenorge, Norsk Helsenett).
+
+# ── Metamodel extensible enums ─────────────────────────────────
+# The extras below extend the base values declared in the metamodel.
+# The LLM may use base + extras; introducing further values is
+# permitted but MUST be justified in the element's description.
+
+componentKind:
+  extras:                                # currently no extras
+    []
+
+conceptKind:
+  extras:
+    []
+
+interfaceKind:
+  extras:
+    - fhirRest             # FHIR REST over Norsk Helsenett
+    - hl7v2                # HL7 v2 messaging (OML/ORU)
+    - meldingsutveksling   # Norwegian message-exchange framing
+  sources:
+    fhirRest:
+      source_name: "HL7 FHIR R4 RESTful API"
+      source_url: "https://www.hl7.org/fhir/R4/http.html"
+    hl7v2:
+      source_name: "HL7 Version 2.5.1"
+      source_url: "https://hl7.eu/HL7v2x/v251/std251/ch02.html"
+    meldingsutveksling:
+      source_name: "Norsk helsenett"
+      source_url: "https://www.nhn.no/"
+
+artefactKind:
+  extras:
+    []
+
+# ── Domain markers (attach to elements, not enum values) ───────
+# These are exposed as directives in metamodel/extensions/fhir_norway.graphql
+# and metamodel/extensions/fhir_hl7.graphql. The LLM should reference
+# these values verbatim when populating the corresponding directive
+# arguments.
+
+fhirResource:
+  base_system: "http://hl7.org/fhir/StructureDefinition"
+  source_name: "HL7 FHIR R4"
+  source_url: "https://hl7.org/fhir/R4/structuredefinition.html"
+  used_in_domain:
+    - Patient
+    - Practitioner
+    - ServiceRequest
+    - Specimen
+    - Observation
+    - DiagnosticReport
+    - Encounter
+  sources:
+    Patient:
+      source_name: "HL7 FHIR R4"
+      source_url: "https://hl7.org/fhir/R4/patient.html"
+    Practitioner:
+      source_name: "HL7 FHIR R4"
+      source_url: "https://hl7.org/fhir/R4/practitioner.html"
+    ServiceRequest:
+      source_name: "HL7 FHIR R4"
+      source_url: "https://hl7.org/fhir/R4/servicerequest.html"
+    Specimen:
+      source_name: "HL7 FHIR R4"
+      source_url: "https://hl7.org/fhir/R4/specimen.html"
+    Observation:
+      source_name: "HL7 FHIR R4"
+      source_url: "https://hl7.org/fhir/R4/observation.html"
+    DiagnosticReport:
+      source_name: "HL7 FHIR R4"
+      source_url: "https://hl7.org/fhir/R4/diagnosticreport.html"
+    Encounter:
+      source_name: "HL7 FHIR R4"
+      source_url: "https://hl7.org/fhir/R4/encounter.html"
+
+noBasisProfile:
+  base_system: "http://hl7.no/fhir/StructureDefinition"
+  source_name: "HL7 Norway no-basis"
+  source_url: "https://simplifier.net/hl7norwayno-basis"
+  used_in_domain:
+    - no-basis-Patient
+    - no-basis-Practitioner
+    - no-basis-ServiceRequest
+    - no-basis-Observation
+    - no-basis-DiagnosticReport
+  sources:
+    no-basis-Patient:
+      source_name: "HL7 Norway no-basis"
+      source_url: "https://simplifier.net/hl7norwayno-basis"
+    no-basis-Practitioner:
+      source_name: "HL7 Norway no-basis"
+      source_url: "https://simplifier.net/hl7norwayno-basis"
+    no-basis-ServiceRequest:
+      source_name: "HL7 Norway no-basis"
+      source_url: "https://simplifier.net/hl7norwayno-basis"
+    no-basis-Observation:
+      source_name: "HL7 Norway no-basis"
+      source_url: "https://simplifier.net/hl7norwayno-basis"
+    no-basis-DiagnosticReport:
+      source_name: "HL7 Norway no-basis"
+      source_url: "https://simplifier.net/hl7norwayno-basis"
+
+identifierAuthority:
+  - name: fodselsnummer
+    system: "urn:oid:2.16.578.1.12.4.1.4.1"
+    authority: Folkeregisteret
+    format: "11 digits with dobbelt-Mod-11 checksum"
+    typicallyAppliesTo: [Patient, SubjectOfCare, PatientRecord]
+    source_name: "Norwegian Directorate of Health"
+    source_url: "https://www.helsedirektoratet.no/standarder/nasjonal-spesifikasjon-for-metadata-om-helsedata/Nasjonal%20spesifikasjon%20for%20metadata%20om%20helsedata%20v1.1%201230_2021.pdf?download=false"
+    source_note: "Confirms fødselsnummer is 11 digits; independently confirm the OID assignment."
+  - name: hprNummer
+    system: "urn:oid:2.16.578.1.12.4.1.4.4"
+    authority: Helsepersonellregisteret
+    format: "6-9 digits"
+    typicallyAppliesTo: [Practitioner, Kliniker, LabTechnician]
+    source_name: "Helsedirektoratet — Helsepersonellregisteret"
+    source_url: "https://www.helsedirektoratet.no/statistikk-registre-og-rapporter/helsedata-og-helseregistre/helsepersonellregisteret-hpr"
+    source_note: "Confirms HPR number/ID; independently confirm the OID assignment."
+  - name: herId
+    authority: Helsetjenestens katalog
+    typicallyAppliesTo: [Facility, Organisation]
+    source_name: "Norsk helsenett — Adresseregisteret"
+    source_url: "https://www.nhn.no/tjenester/adresseregisteret"
+  - name: organisasjonsnummer
+    authority: Brønnøysund
+    format: "9 digits"
+    source_name: "Brønnøysundregistrene"
+    source_url: "https://www.brreg.no/om-oss/registrene-vare/om-enhetsregisteret/organisasjonsnummeret/"
+
+nationalService:
+  - name: Kjernejournal
+    kind: national_patient_summary
+    roles: [producer, consumer]
+    source_name: "Helsenorge"
+    source_url: "https://www.helsenorge.no/helseopplysninger-som-deles/kjernejournal"
+  - name: Helsenorge
+    kind: patient_portal
+    channels: [innsyn, meldinger, digital-dialog]
+    source_name: "Helsenorge"
+    source_url: "https://www.helsenorge.no/"
+  - name: NorskHelsenett
+    kind: health_network
+    serviceTypes: [fhir-api, meldingsutveksling, rest-api, graphql-api]
+    source_name: "Norsk helsenett"
+    source_url: "https://www.nhn.no/"
+
+hl7v2MessageType:
+  used_in_domain:
+    - type: "OML^O21"
+      trigger: "new-order"
+      purpose: "lab order intake"
+      source_name: "HL7 Version 2.5.1 — Chapter 4"
+      source_url: "https://hl7.eu/HL7v2x/v251/std251/ch04.html"
+    - type: "ORU^R01"
+      trigger: "result-final"
+      purpose: "validated result export"
+      source_name: "HL7 Version 2.5.1 — Chapter 7"
+      source_url: "https://hl7.eu/HL7v2x/v251/std251/ch07.html"
+
+loincCodes:
+  used_in_domain:
+    - code: "718-7"
+      display: "Hemoglobin [Mass/volume] in Blood"
+      source_name: "LOINC"
+      source_url: "https://loinc.org/718-7"
+    - code: "2160-0"
+      display: "Creatinine [Mass/volume] in Serum or Plasma"
+      source_name: "LOINC"
+      source_url: "https://loinc.org/2160-0"
+    - code: "2345-7"
+      display: "Glucose [Mass/volume] in Serum or Plasma"
+      source_name: "LOINC"
+      source_url: "https://loinc.org/2345-7"
+    - code: "6690-2"
+      display: "Leukocytes [#/volume] in Blood by Automated count"
+      source_name: "LOINC"
+      source_url: "https://loinc.org/6690-2"

@@ -1,0 +1,49 @@
+# Docker Compose for FAME external services.
+#
+# Chroma always ships in Docker. Ollama is gated behind an opt-in
+# profile because on Apple Silicon the Docker image has no Metal/GPU
+# access — dev machines should prefer native `ollama serve`. On Linux
+# (cloud, CI, GPU host) the profile is the right way to bring it up.
+#
+# ── Quick start ─────────────────────────────────────────────────
+#   docker compose up -d chroma                     # Chroma only (Mac dev)
+#   docker compose --profile ollama up -d           # Chroma + Ollama (Linux)
+#   docker exec fame-ollama ollama pull llama3.1:8b # one-time model pull
+#
+# ── Verify from a shell ─────────────────────────────────────────
+#   python -m fame.services.orchestrator            # runs the checks
+#
+# ── Data persistence ────────────────────────────────────────────
+#   Chroma index:   ./data/chroma_db/               (gitignored)
+#   Ollama models:  ./data/ollama/                  (gitignored)
+
+services:
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: fame-chroma
+    ports:
+      - "${CHROMA_PORT:-8000}:8000"
+    volumes:
+      - ./data/chroma_db:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+      - PERSIST_DIRECTORY=/chroma/chroma
+      - ANONYMIZED_TELEMETRY=FALSE
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: fame-ollama
+    profiles: ["ollama"]                    # opt-in: docker compose --profile ollama up
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ./data/ollama:/root/.ollama
+    restart: unless-stopped
+    # For Linux hosts with NVIDIA GPUs, uncomment:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           capabilities: [gpu]
